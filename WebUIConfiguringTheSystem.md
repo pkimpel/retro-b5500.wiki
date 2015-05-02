@@ -115,7 +115,7 @@ Next to the pull-down list are two buttons that allow you to access the disk sub
 
 Clicking either of these buttons will open the Disk Storage Configuration dialog, which will look similar to this:
 
-> [Disk Storage Configuration dialog](images/Disk-Config-Dialog.PNG)
+> ![Disk Storage Configuration dialog](images/Disk-Config-Dialog.PNG)
 
 The name of the new or selected disk subsystem is shown in the area labeled **Subsystem**. The storage configuration dialog is controlled using three buttons:
 
@@ -159,7 +159,7 @@ Finally, note that IndexedDB databases are subject to the "same-origin" policy w
 
 When you load the emulator into a browser on a workstation for the first time, the emulator will automatically create a default system configuration and disk subsystem when the emulator is first powered on. This configuration is generally adequate for most people in their initial use of the emulator.
 
-See [Create the Initial System Configuration](#create-the-initial-system-configuration) for details on how this occurs and [Default System Configuration](#default-system-configuration) for a description of the components in the default configuration.
+See [[Create the Initial System Configuration|WebUIGettingStarted#create-the-initial-system-configuration]] for details on how this occurs and [[Default System Configuration|WebUIGettingStarted#default-system-configuration]] for a description of the components in the default configuration.
 
 You can, of course, use the configuration mechanism described above in this wiki to modify that default configuration and create one that is more suited to your needs. You can also leave that default configuration as is and create one or more additional configurations with different components and disk subsystems.
 

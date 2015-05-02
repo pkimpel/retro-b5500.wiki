@@ -131,11 +131,11 @@ At the far right of the lower portion of the Console are two statistics that ind
   * **P1 Slack:** the exponential moving average for the percentage of time the emulated processor is delaying its execution in order to throttle its performance to that of a real B5500. Numbers closer to 100% indicate the processor emulation is using relatively small amounts of your workstation's physical processor. Numbers closer to zero indicate the emulator is unable to run at the speed of a real B5500.
   * **P1 Delay:** the exponential moving average amount of time (in milliseconds) that processor emulation is delayed during throttling, _in excess of_ the amount of time it requested to be delayed. This is somewhat an indication of how precise the Javascript `setTimeout()` mechanism is in your browser. This value may fluctuate in response to the intensity of the instruction stream, I/O activity, browser overhead (e.g., memory garbage collection), or interference from other programs running on your workstation. If this value continuously increases, however, it means that your workstation is unable to run the emulator at the speed of a B5500.
 
-In our experience with Mozilla Firefox and Google Chrome, the delay number is typically about half the browser's actual precision, plus one or two milliseconds. HTLM5 standards specify that browsers must have a precision of at least four milliseconds, so you should see values in the 3-4ms range for a compliant browser. Lower values are better, as all of the emulation takes place on one Javascript thread, and shorter delays allow the emulation to switch among processor and I/O tasks more efficiently.
+HTLM5 standards specify that browsers must have a precision of at least four milliseconds, so you should see values no higher than the 3-4ms range for a compliant browser. Lower values are better, as all of the emulation takes place on one Javascript thread, and shorter delays allow the emulation to switch among processor and I/O tasks more efficiently.
 
-Note that on most Windows systems, at least through Windows 7, the default timer precision is about 15ms, and you typically should see average delays in the 7-8ms range. Google Chrome is known to mess with the Windows timer mechanism beneficially, however, and meets the HTML5 requirement. Curiously, Chrome's effect on the Windows timer is system-wide -- if you run the emulator in Firefox at the same as Chrome is active in your workstation, the average delay in Firefox will be about the same as it is for Chrome. Starting with version 23, Firefox under Windows appears to handle timers more precisely as well.
+Beginning with emulator version 0.20, we use the Javascript `performance.now()` API to measure time more accurately, but that does not affect the precision of the Javascript `setTimeout()` function.
 
-Beginning with emulator version 0.20, we are using the Javascript `performance.now()` API to measure time more accurately, but that does not affect the precision of the Javascript `setTimeout()` function.
+The emulator makes an effort to smooth out variations in delay timing by measuring the deviation between the delays it requests and those it actually receives, then using that deviation to adjust future delays in order to compensate the difference. When the emulator needs to delay for a period shorter than four milliseconds (which most browsers will treat as a delay for at least four milliseconds), it uses the `postMessage()` API to effect a short yield to any pending events or browser overhead functions, again allowing the delay deviation mechanism to compensate by adjusting future delays. The goal of the compensation mechanism is to produce reasonably accurate timing on average, so that the emulator appears to be running at the speed of a real B5500.
 
 
 # Operating the Emulator Off-line #
@@ -150,8 +150,9 @@ When you load the emulator into your browser, the Console will display messages 
 
 You will see some combination of the following messages on the Console while it is checking and updating the application cache:
 
-| Checking for emulator update... | The browser has initiated the process of checking for a newer version of the emulator. |
+|Message|Description|
 |:--------------------------------|:---------------------------------------------------------------------------------------|
+| Checking for emulator update... | The browser has initiated the process of checking for a newer version of the emulator. |
 | Emulator version is current. | The browser determined that no newer version is available. |
 | Initiating download for emulator update... | The browser has determined that a later version of the emulator is available on the server and has initiated downloading the new files. |
 | x of y resources downloaded thus far... | This message may appear occasionally during download of new files to indicate the progress of the download. |
@@ -170,4 +171,4 @@ Note that in order to properly serve the manifest file that enables Application 
 
 <sup>2</sup> The B5000 and B5500 could have two processors, which were physically identified as Processor A and Processor B. Both processors were identical, with their identification determined by where they were plugged into the D&D. Based on a manual switch in the Central Control Unit, one processor could be designed as Processor 1, the control processor. The other (if present) would then be Processor 2. Only Processor 1 could run in Control State, execute MCP code, and respond to interrupts. Processor 2, if present and enabled, could run only user programs in Normal State, and was essentially a slave to Processor 1.
 
-<sup>3</sup> P2BF serves primarily to inhibit P1 from initiating a program on P2, so it is always illuminated for a system where a second processor is disabled or not configured.
+<sup>3</sup> P2BF primarily serves to inhibit P1 from initiating a program on P2, so it is always illuminated for a system where a second processor is disabled or not configured.

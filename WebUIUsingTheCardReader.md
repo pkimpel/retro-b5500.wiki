@@ -92,7 +92,7 @@ Note that it is not possible to remove just one of your "decks" from the reader'
 When the MCP encounters a control card with an error, or a card with an invalid character in other than the first column, it will stop reading cards and display the card in error on the SPO. The reader will remain in a ready status. When this happens, you generally have two choices:
 
   1. Stop the reader, empty the input hopper, correct the file with the card in error off-line, then reload the corrected file into the reader.
-  1. On the SPO, enter "`CL CR`_x_" or "`RY CR`_x_" (where "_x_" indicates the reader, `A` or `B`) to clear the MCP's error status. The MCP will resume reading cards, but will not process them until after the next `?END` card is encountered. This is a convenient way to bypass just the deck that has an error.
+  1. On the SPO, enter "`CL CRx`" or "`RY CRx`" (where "`x`" indicates the reader, `A` or `B`) to clear the MCP's error status. The MCP will resume reading cards, but will not process them until after the next `?END` card is encountered. This is a convenient way to bypass just the deck that has an error.
 
 The reader shows the last two cards that were read in the bottom panel of its window. This should help you locate the card in error so that you can correct it.
 

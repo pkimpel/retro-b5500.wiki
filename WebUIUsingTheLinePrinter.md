@@ -2,7 +2,7 @@
 
 
 
-The B5500 supported several line printer models, with speeds ranging from 475 to 1040 lines per minute. A B5500 system could have one or two line printers, identified as `LPA` and `LPB`.
+The B5500 supported several line printer models, with speeds ranging from 475 to 1040 lines per minute. A B5500 system could have up to two line printers, identified as `LPA` and `LPB`.
 
 
 # Background #
@@ -11,11 +11,11 @@ The line printer interface we have developed for the web-based emulator is model
 
 > ![B5500 emulator line printer interface screenshot](images/B5500-LinePrinter.png)
 
-The B329 had additional buttons and lamps related to the mechanical issues of the printer (e.g., print-check errors), but these controls are not relevant to operation under the emulator.
+The B329 had additional buttons and lamps related to the mechanical nature of the printer (e.g., print-check errors), but those controls are not relevant to operation under the emulator.
 
-The printer used standard pin-feed continuous forms. It had a punched-paper carriage-control tape to define vertical skip positions on a page of forms, but the carriage tape is not supported by the emulator. All skip-to-channel printer operations are treated as skip-to-channel-1 (form feed) operations. These result in a dashed horizontal line being placed at that point in the paper area of the printer's window.
+The printer used standard pin-feed continuous forms. It had a punched-paper carriage-control tape to define vertical skip positions on a page of forms, but the carriage tape is not presently supported by the emulator. All skip-to-channel printer commands are treated as skip-to-channel-1 (form feed) commands. These result in a dashed horizontal line being placed at that point in the paper area of the printer's window.
 
-Single- and double-spaced printing of output is supported. Zero-spaced printing (overprinting) is not supported -- such lines are printed with single spacing. The channel-12 "skip over perforation" feature of the printer is also not supported.
+The printer supports both single- and double-spaced printing of output. Zero-spaced printing (overprinting) is not supported -- such lines are printed with single spacing. The channel-12 "skip over perforation" feature of the printer is also not supported.
 
 The printer interface consists of several buttons, lamps, and other controls, plus an area that displays the "paper" with a number of the most-recently printed lines. Lines are printed in this area as they are received from one of the B5500's I/O Control Units. The area will scroll as lines are added to the end.
 

@@ -21,7 +21,7 @@ The home page will look similar to this:
 The home page has two buttons, each of which will start the emulator and open a window for the Operator Console:
 
   * **Start & Power On** will display the Console window and automatically power up the emulator, as if you had clicked the Console's green **POWER ON** button.
-  * **Start - Powered Off** will simply display the Console window without powering up the emulator. This button is useful if you want to make configuration changes to the emulator, as those can only be made while the emulator is in a powered-off state.
+  * **Start - Powered Off** will simply display the Console window without powering up the emulator. This button is useful if you want to make configuration changes to the emulator before running it, as those changes can only be made while the emulator is in a powered-off state.
 
 The Console is a small control panel with several buttons and lights. The **HALT**, **CARD LOAD SELECT**, **LOAD**, **POWER ON**, and **POWER OFF** indicators are push buttons you can use to control the system. The rest of the indicators are lights controlled by the emulator. For a full description of the Console, see [[Using the B5500 Console|WebUIUsingTheConsole]].
 
@@ -36,7 +36,7 @@ The SPO (Supervisory Printer) window is the one you will typically use the most.
 
 # Halt/Loading the MCP #
 
-The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that followed it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [Cold Start process](#cold-starting-the-system).
+The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that followed it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [[Cold Start process|WebUIGettingStarted#cold-starting-the-system]].
 
 The B5500 supports two types of load. The primary one is from disk and the alternate is from cards, as controlled by the **CARD LOAD SELECT** push button. In its normal, unlit state, **CARD LOAD SELECT** causes the system to load 63 segments starting at segment 1 of Electronics Unit (EU) 0. When **CARD LOAD SELECT** is illuminated, the system loads one binary card from the primary card reader, CRA. Clicking the button toggles its state.
 
@@ -125,7 +125,7 @@ You can prepare "card decks" as ordinary text files on your workstation and read
 The B5500 uses five special Algol characters that do not have ASCII equivalents, so we have chosen the following ASCII substitutions for them:
 
   * `~` for left-arrow
-  * `|` for "�" (multiplication)
+  * `|` for "&#215;" (multiplication)
   * `{` for less-than-or-equal
   * `}` for greater-than-or-equal
   * `!` for not-equal

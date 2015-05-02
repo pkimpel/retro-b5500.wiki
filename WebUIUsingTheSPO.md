@@ -4,7 +4,7 @@
 
 Virtually all operational control of a B5500 system was done through the supervisory keyboard/printer, or SPO.
 
-The term "SPO" (pronounced "sp&#333;h") apparently comes from the Burroughs 220, a late-1950s vacuum-tube computer system that preceded the B5500. The 220 had a Supervisory Print Out instruction, the assembly-language mnemonic for which was SPO. This instruction would cause a specified number of words to be printed from memory to the system's console printer/keyboard.
+The term "SPO" (pronounced "sp&#333;h") apparently comes from the Burroughs 220, a late-1950s vacuum-tube computer system that preceded the B5500. The 220 had a Supervisory Print Out instruction, the assembly-language mnemonic for which was `SPO`. This instruction would cause a specified number of words to be printed from memory to the system's console printer/keyboard. The term was simply carried forward to the B5500, even though I/O to the device was done in an entirely different manner.
 
 Use of the term SPO persisted with Burroughs systems long after mechanical printer/keyboards were no longer used on the console and the operator interface transitioned to a video terminal. Modern Unisys MCP systems have for some time referred to the SPO as the Operator Display Terminal, or ODT.
 

@@ -19,8 +19,8 @@ To set up and use the web-based emulator, you will need to do the following thin
   * Use a suitable web browser -- at present, that means Mozilla Firefox or Google Chrome. See [The Web Browser](#the-web-browser) below for details.
   * Download and set up the emulator files on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
   * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](#the-burroughs-b5500-software) below for details.
-  * Configure the system components and create the disk subsystem. See [Configure the System](#configure-the-system) below for details.
-  * Cold Start the disk subsystem and load the system software to it. See [Initialize the System](#initialize-the-system) below for details.
+  * Configure the system components and create the disk subsystem. See [Create the Initial System Configuration](#create-the-initial-system-configuration) below for details.
+  * Cold Start the disk subsystem and load the system software to it. See [Cold-Starting the System](#cold-starting-the-system) below for details.
   * In your web browser, access the **`webUI/B5500Console.html`** home page from the web server to run the emulator.
 
 
@@ -121,7 +121,7 @@ review and accept the Unisys licensing terms, and download the `SYSTEM` tape ima
 
 Unzip the downloaded files and store the resulting `.bcd` image files somewhere on your local workstation. You will need these files to initialize the disk subsystem, but they are not needed to run the emulator once the disk subsystem has been loaded.
 
-Even though the `.bcd` files are not needed to run the emulator, you will probably want to keep them available on your workstation. Not all of the files from these tapes need to be loaded when the system is initialized. You may load a minimal set of files at first, and then incrementally load additional files as needed using MCP `?LOAD` or `?ADD` control cards as discussed under [Loading the System Files](#loading-the-system-files) below.
+Even though the `.bcd` files are not needed to run the emulator, you will probably want to keep them available on your workstation. Not all of the files from these tapes need to be loaded when the system is initialized. You may load a minimal set of files at first, and then incrementally load additional files as needed using MCP `?LOAD` or `?ADD` control cards as discussed under [Loading Additional System Files](#loading-additional-system-files) below.
 
 ## Initialize the System ##
 
@@ -169,7 +169,7 @@ Regardless of the method that was used to power on the emulator, it will now att
 
 In order to proceed with the initialization, click the **OK** button. The emulator will create its configuration database, store a default configuration named `Default` in it, and then display the following confirmation:
 
-> ![Default configuration created dialog])images/Configuration-Default-Created.PNG)
+> ![Default configuration created dialog](images/Configuration-Default-Created.PNG)
 
 When you click the **OK** button on this confirmation to continue, the emulator will proceed with its internal initialization and open several sub-windows for the peripheral I/O devices. When it attempts to initialize the disk subsystem (which does not have a window), it will find that the IndexedDB database for that subsystem does not exist and display the following alert:
 
