@@ -9,7 +9,7 @@ The B5500 supported several line printer models, with speeds ranging from 475 to
 
 The line printer interface we have developed for the web-based emulator is modeled after the 1040 line-per-minute B329. This interface opens in a separate window when the **POWER ON** button is activated on the emulator console.
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-LinePrinter.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-LinePrinter.png)
+> ![B5500 emulator line printer interface screenshot](images/B5500-LinePrinter.png)
 
 The B329 had additional buttons and lamps related to the mechanical issues of the printer (e.g., print-check errors), but these controls are not relevant to operation under the emulator.
 

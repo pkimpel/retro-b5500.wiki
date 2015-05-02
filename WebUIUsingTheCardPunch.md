@@ -9,7 +9,7 @@ The B5500 supported a couple of card punch models, with speeds ranging from 100 
 
 The card punch interface we have developed for the web-based emulator is modeled after the 300 card-per-minute B304. This interface opens in a separate window when the **POWER ON** button is activated on the emulator console:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-CardPunch.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-CardPunch.png)
+> ![B5500 emulator card punch interface screenshot](images/B5500-CardPunch.png)
 
 The B304 had additional buttons and lamps related to the mechanical issues of punching cards (e.g., feed and punch check indicators), but these controls are not relevant to operation under the emulator.
 

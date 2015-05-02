@@ -62,9 +62,9 @@ To modify the system configuration, create a new configuration, or select a prev
 
 To open the system configuration interface, simply click the B5500 logo on the right side of the Console, under the Burroughs logo, when the emulator is in a powered-off state. Normally this logo reads "retro-B5500," but if you have previously clicked the Burroughs logo to put the Console in "purist" mode, the logo will simply read "B 5500". The configuration interface will open the System Configuration dialog window that will look similar to this:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/System-Config-Dialog.PNG
+> ![System configuration dialog](images/System-Config-Dialog.PNG)
 
-At the top of the dialog is a pull-down list of system configurations you can choose from. Initially, the only name listed will be "`Default`", which is the configuration that the emulator creates automatically the first time you load it. See [WebUI Getting Started](WebUIGettingStarted.md) for a description of this default configuration.
+At the top of the dialog is a pull-down list of system configurations you can choose from. Initially, the only name listed will be "`Default`", which is the configuration that the emulator creates automatically the first time you load it. See [[WebUI Getting Started|WebUIGettingStarted]] for a description of this default configuration.
 
 When you first open the configuration dialog, the "current" configuration will be loaded into the window. This is the configuration that will be used by the emulator when the system is next powered on. To load a different configuration into the dialog window, simply select it from the pull-down list.
 
@@ -102,7 +102,7 @@ Prior to release 1.00, the emulator supported a single disk subsystem using an I
 
 As part of the new configuration mechanism introduced in release 1.00, you can now modify the configuration of a disk subsystem to provide more storage. You can select between Model-I and Model-IB SUs to trade off access time vs. storage space. You can also create multiple disk subsystems and associate them with one or more system configurations. Only one disk subsystem can be associated and used with a given system configuration at a time, however.
 
-A disk subsystem from an earlier release can be used with 1.00 and later releases. Such a subsystem can continue to be used with earlier releases as well, subject to the constraints discussed in [Upgrading from Earlier Emulator Versions](WebUIConfiguringTheSystem#Upgrading_from_Earlier_Emulator_Versions.md), below.
+A disk subsystem from an earlier release can be used with 1.00 and later releases. Such a subsystem can continue to be used with earlier releases as well, subject to the constraints discussed in [Upgrading from Earlier Emulator Versions](#upgrading-from-earlier-emulator-versions), below.
 
 Each disk subsystem is implemented as a separate IndexedDB database. Each subsystem has a name you assign when the subsystem is created. That name is also the name of the IndexedDB database for the subsystem. Disk subsystems from earlier versions of the emulator continue to have the name `B5500DiskUnit`.
 
@@ -115,7 +115,7 @@ Next to the pull-down list are two buttons that allow you to access the disk sub
 
 Clicking either of these buttons will open the Disk Storage Configuration dialog, which will look similar to this:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU//Disk-Config-Dialog.PNG
+> [Disk Storage Configuration dialog](images/Disk-Config-Dialog.PNG)
 
 The name of the new or selected disk subsystem is shown in the area labeled **Subsystem**. The storage configuration dialog is controlled using three buttons:
 
@@ -159,7 +159,7 @@ Finally, note that IndexedDB databases are subject to the "same-origin" policy w
 
 When you load the emulator into a browser on a workstation for the first time, the emulator will automatically create a default system configuration and disk subsystem when the emulator is first powered on. This configuration is generally adequate for most people in their initial use of the emulator.
 
-See [Create the Initial System Configuration](WebUIGettingStarted#Create_the_Initial_System_Configuration.md) for details on how this occurs and [Default System Configuration](WebUIGettingStarted#Default_System_Configuration.md) for a description of the components in the default configuration.
+See [Create the Initial System Configuration](#create-the-initial-system-configuration) for details on how this occurs and [Default System Configuration](#default-system-configuration) for a description of the components in the default configuration.
 
 You can, of course, use the configuration mechanism described above in this wiki to modify that default configuration and create one that is more suited to your needs. You can also leave that default configuration as is and create one or more additional configurations with different components and disk subsystems.
 

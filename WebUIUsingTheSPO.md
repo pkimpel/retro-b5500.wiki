@@ -4,26 +4,28 @@
 
 Virtually all operational control of a B5500 system was done through the supervisory keyboard/printer, or SPO.
 
-The term "SPO" (pronounced "spoh") apparently comes from the Burroughs 220, a late-1950s vacuum-tube computer system that preceded the B5500. The 220 had a Supervisory Print Out instruction, the assembly-language mnemonic for which was SPO. This instruction would cause a specified number of words to be printed from memory to the system's console printer/keyboard.
+The term "SPO" (pronounced "sp&#333;h") apparently comes from the Burroughs 220, a late-1950s vacuum-tube computer system that preceded the B5500. The 220 had a Supervisory Print Out instruction, the assembly-language mnemonic for which was SPO. This instruction would cause a specified number of words to be printed from memory to the system's console printer/keyboard.
 
 Use of the term SPO persisted with Burroughs systems long after mechanical printer/keyboards were no longer used on the console and the operator interface transitioned to a video terminal. Modern Unisys MCP systems have for some time referred to the SPO as the Operator Display Terminal, or ODT.
 
 
 # Background #
 
-Initially on the B5000 and early B5500s, the SPO was a Smith-Corona electric typewriter, modified to interface with the system's I/O Control Units. Later, Burroughs switched to a Teletype Model 33 KSR device, with a panel of control buttons installed where a modem would normally be. This was termed the B495 Supervisory Printer. The best picture we have of the B495 comes from the [B100/200/300 Reference Manual](http://bitsavers.org/pdf/burroughs/1023850_B100-200-300ref.pdf):
+Initially on the B5000 and early B5500s, the SPO was a Smith-Corona electric typewriter, modified to interface with the system's I/O Control Units. Apparently the type bars in the electric typewriter were prone to jamming under heavy use, so later Burroughs switched to a Teletype Model 33 KSR device. The Model 33 had a panel of control buttons installed where a modem would normally be and was termed the B495 Supervisory Printer.
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B495-SPO-Image.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B495-SPO-Image.png)
+The best picture we have of the B495 comes from the [B100/200/300 Reference Manual](http://bitsavers.org/pdf/burroughs/1023850_B100-200-300ref.pdf):
+
+> ![B5500 Supervisory Printer \(SPO\)](images/B495-SPO-Image.png)
 
 The printer and control buttons look very similar to the interface we have developed for the web-based emulator:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-SPO.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-SPO.png)
+> ![B5500 emulator SPO interface screenshot](images/B5500-SPO.png)
 
-The SPO was intended solely as an operational control device and not as a timesharing terminal. User programs could communicate with the SPO, but since the system typically ran multiple jobs at once, access to the SPO had to be shared on a non-conflicting basis. While it was possible to compile and run programs from the SPO (assuming the source or object code was already on disk), one did not sit at the SPO, for example, to edit source code.
+The SPO was intended solely as an operational control device for the system as a whole, and not as a timesharing terminal. User programs could communicate with the SPO, but since the system typically ran multiple jobs at once, access to the SPO had to be shared on a non-conflicting basis. While it was possible to compile and run programs from the SPO (assuming the source or object code was already on disk), one did not sit at the SPO, for example, to edit source code.
 
-The SPO was also a peripheral I/O device, and interfaced both physically and electronically to the rest of the system the same way that a tape drive or card reader would. It sat on the short end of the L-shaped operator console desk. Below it was a logic rack that adapted the Teletype interface signals to those of the system's I/O Units.
+The SPO was also a peripheral I/O device, and interfaced both physically and electronically to the rest of the system through I/O Control Units (channels) the same way that a tape drive or card reader would. It sat on the short end of the L-shaped operator console desk. Below it was a logic rack that adapted the Teletype interface signals to those of the system's I/O Units.
 
-Since the SPO was very slow -- 10 characters/second -- and completely unbuffered, it tied up an I/O unit for the entire time that it was either printing or waiting for the operator to finish entering a message. There were a maximum of four I/O units on a system (three was a more typical number), so continuous SPO activity could have a significant impact on overall system I/O performance. The MCP went to some trouble to compress SPO output by stripping multiple blanks, and limited the number of output messages that could be queued for printing. There was also an operator command (`BK` or `<`mix`>BK`) to flush the SPO output queue for the whole system or a specified job.
+Since the SPO was very slow -- 10 characters/second -- and completely unbuffered, it tied up an I/O unit for the entire time that it was either printing or waiting for the operator to finish entering a message. There were a maximum of four I/O Control Units on a system (three was a more typical number), so continuous SPO activity could have a significant impact on overall system I/O performance. The MCP went to some trouble to compress SPO output by stripping multiple blanks, and it limited the number of output messages that could be queued in memory for printing. There was also an operator command (`BK` or `<`mix`>BK`) to flush the SPO output queue for either the whole system or a specified job.
 
 In order to read from the SPO keyboard, the system must select an I/O unit and initiate a read operation. To signal the MCP when this is needed, there is a special Keyboard Request interrupt, triggered by the **INPUT REQUEST** button on the SPO control panel, as discussed below.
 
@@ -119,10 +121,11 @@ Peripheral units are referred to by a three letter mnemonic:
   * `DKA`, `DKB` -- head-per-track disk control units 1 and 2
   * `DRA`, `DRB` -- drum units 1 and 2
 
-If you enter an invalid SPO command, or one that has errors in its syntax or operands, the MCP typically responds with just `INV KBD` -- invalid keyboard entry.
+If you enter an invalid SPO command, or one that has errors in its syntax or operands, the MCP typically responds somewhat cryptically with just `INV KBD` -- invalid keyboard entry.
 
-| `<`mix`>AX`    | "Accept" -- reply to a COBOL `ACCEPT` statement, or a read on a file assigned to the SPO, that was executed by the specified mix index, e.g., `3AXNO`. The text following `AX`, after stripping any leading spaces, is made available to the program. |
+|Command|Description|
 |:---------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `<`mix`>AX`    | "Accept" -- reply to a COBOL `ACCEPT` statement, or a read on a file assigned to the SPO, that was executed by the specified mix index, e.g., `3AXNO`. The text following `AX`, after stripping any leading spaces, is made available to the program. |
 | `<`mix`>BK`    | 'Break" -- clear messages queued to the SPO for the specified mix number, e.g., `5BK`. When used without a mix number, clears the SPO output queue for the entire system. |
 | `CC`         | "Control Card" -- enter control card syntax directly on the SPO. "`?`" can be used instead of `CC`. Semicolons (`;`) can be used to delimit multiple control statements on one line (72 character, max). A control statement may be continued across lines by ending a line with a "`-`". The continuation must be at the boundary between two syntactic tokens. The MCP will continue issuing reads to the SPO until either an `END` statement or a syntax error is encountered. |
 | `CD`         | "Card Decks" -- list deck number and first card image of each "pseudo" card deck currently queued on disk by the `LDCNTRL/DISK` input spooler, e.g., `CD`. |
@@ -138,7 +141,7 @@ If you enter an invalid SPO command, or one that has errors in its syntax or ope
 | `<`mix`>FR`    | "Final Reel" -- reply to a `#NO FIL` message for an unlabeled tape file to inform the system that no more reels of tape are to be read, e.g., `4FR`. This causes the job for the specified mix number to receive an EOF result on the pending read. |
 | `<`mix`>IL`    | "Ignore Label" -- reply to a `#NO FIL` or `#DUP FIL` message when the system cannot find a peripheral unit with media labeled to match the file name requested by the job with the specified mix number. Assigns a specified unit to that job regardless of how the media on that unit is labeled, e.g., `3IL MTB` or `2ILCRA`. |
 | `<`mix`>IN`    | "Insert Number" -- store a one-word binary unsigned integer value into a PRT location (designated in octal) for the specified mix number, e.g., `4IN 25=33`. This was typically used to asynchronously supply a dynamic parameter to a job, but the job had to sample the PRT location periodically in order to get the value. |
-| `LD`         | "Load Decks" -- initiate the `LDCNTRL/DISK` input spooler to read decks from a card reader or magnetic tape labeled `CONTROL/DECK` and store them either on disk or another magnetic tape for ultimate use by a pseudo reader. `LD DK` stores decks on disk; `LD MT` stores decks on tape. See [Using the Card Reader](WebUIUsingTheCardReader.md) for more information on how to label a card reader for use with this command. |
+| `LD`         | "Load Decks" -- initiate the `LDCNTRL/DISK` input spooler to read decks from a card reader or magnetic tape labeled `CONTROL/DECK` and store them either on disk or another magnetic tape for ultimate use by a pseudo reader. `LD DK` stores decks on disk; `LD MT` stores decks on tape. See [[Using the Card Reader|WebUIUsingTheCardReader]] for more information on how to label a card reader for use with this command. |
 | `LN`         | "Log New" -- transfer the contents of the `SYSTEM/LOG` file to a new file, e.g., `LN`. The new file is named _mmddccc_`/SYSLOG`, where _mm_ is the current month, _dd_ is the current date of month, and _ccc_ is a log sequence number assigned by the MCP. |
 | `MX`         | "Mix" -- list all of the jobs currently running in the mix, e.g., `MX`. Each job is listed as _p_`:`_mfid_`/`_fid_`=`_mm_, where _p_ is the priority (0=highest, 9=lowest), _mfid_`/`_fid_ is the program name, and _mm_ is the mix number. |
 | `<`mix`>OF`    | "Optional File" -- reply to a `#NO FIL` message from a COBOL job when the requested file is not present and will not be provided to the job, e.g., `7OF`. This causes the `OPEN` statement in the COBOL program to succeed and for the program to receive an EOF result on the first read of the file. |

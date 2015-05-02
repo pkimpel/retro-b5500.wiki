@@ -1,15 +1,15 @@
 Table of Contents
 
     * Set Up
-        * [WebUIGettingStarted Getting Started]
-        * [WebUIConfiguringTheSystem Configuring the System]
-        * [WebUIHowToSetUpCANDE Set up CANDE Timesharing]
+        * [[Getting Started|WebUIGettingStarted]]
+        * [[Configuring the System|WebUIConfiguringTheSystem]]
+        * [[Set up CANDE Timesharing|WebUIHowToSetUpCANDE]]
     * Operations
-        * [WebUIRunningTheEmulator Running the Emulator]
-        * [WebUIUsingTheConsole Using the Operator Console]
-        * [WebUIUsingTheSPO Using the SPO]
-        * [WebUIUsingTheCardReader Using the Card Reader]
-        * [WebUIUsingTheCardPunch Using the Card Punch]
-        * [WebUIUsingTheLinePrinter Using the Line Printer]
-        * [WebUIUsingTheMagTapeDrive Using Magnetic Tape]
-        * [WebUIUsingDatacom Using Datacom]
+        * [[Running the Emulator|WebUIRunningTheEmulator]]
+        * [[Using the Operator Console|WebUIUsingTheConsole]]
+        * [[Using the SPO|WebUIUsingTheSPO]]
+        * [[Using the Card Reader|WebUIUsingTheCardReader]]
+        * [[Using the Card Punch|WebUIUsingTheCardPunch]]
+        * [[Using the Line Printer|WebUIUsingTheLinePrinter]]
+        * [[Using Magnetic Tape|WebUIUsingTheMagTapeDrive]]
+        * [[Using Datacom|WebUIUsingDatacom]]

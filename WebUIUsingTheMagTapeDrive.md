@@ -10,14 +10,14 @@ A B5500 system could have up to 16 tape drives, identified as `MTA` through `MTT
 
 Here is a view of a B42x-series drive with its front door open, showing the tape head, pinch-roller mechanisms, and tape columns:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/MagTape-Drive-burr0136.jpg](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/MagTape-Drive-burr0136.jpg)
+> ![B5500 magnetic tape drive image](images/MagTape-Drive-burr0136.jpg)
 
 
 # Background #
 
 The tape drive interface we have developed for the web-based emulator is modeled after the 90 inch-per-second B425, operating at 800 bpi. This interface opens in a separate window when the **POWER ON** button is activated on the emulator console:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-MagTapeDrive.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-MagTapeDrive.png)
+> ![B5500 emulator magnetic tape drive interface screenshot](images/B5500-MagTapeDrive.png)
 
 The B425 had additional buttons and lights for power on/off, but these controls are not relevant to operation under the emulator.
 
@@ -89,7 +89,7 @@ Below the text is a progress bar. This shows the relative amount of data from th
 
 Before a tape drive can be assigned to a user program or the MCP, a tape image must be loaded into it. Clicking the **LOAD** button initiates the load process and displays a dialog box for that purpose:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-MagTapeLoader.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-MagTapeLoader.png)
+> ![B5500 magnetic tape driver loader interface screenshot](images/B5500-MagTapeLoader.png)
 
 There are two types of tape images that can be loaded into the drive: an image from an existing file, and a blank image.
 

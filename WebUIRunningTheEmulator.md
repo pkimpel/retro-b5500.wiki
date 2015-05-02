@@ -1,11 +1,11 @@
 # WebUI Running the Emulator #
 
 
-This page describes operation of the retro-B5500 emulator in a web browser. In order to use the emulator, it must first have been set up as described in [WebUI Getting Started](WebUIGettingStarted.md).
+This page describes operation of the retro-B5500 emulator in a web browser. In order to use the emulator, it must first have been set up as described in [[WebUI Getting Started|WebUIGettingStarted]].
 
 Note that some web browsers, particularly Firefox, may slow the execution of their web pages when those pages are running in a non-active tab of a window. The emulator runs continuously, and has a performance throttling mechanism that attempts to run the emulated processors at their real B5500 speed. To keep this mechanism synchronized with real time, do not open the B5500 Console in a window where one of the other tabs is active. It is best to open the Console in its own window, or at least keep it as the active tab in its window. If you need to use the browser to access other sites at the same time the emulator is running, it is best to open separate browser windows to do so.
 
-Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [Using the Console](WebUIUsingTheConsole.md) for details on how this works.
+Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [[Using the Console|WebUIUsingTheConsole]] for details on how this works.
 
 
 # "Powering Up" the Emulator #
@@ -16,16 +16,16 @@ The emulator is initiated from the `B5500Console.html` home page in the `webUI/`
 
 The home page will look similar to this:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Home-Page.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Home-Page.png)
+> ![B5500 emulator site home page](images/B5500-Home-Page.png)
 
 The home page has two buttons, each of which will start the emulator and open a window for the Operator Console:
 
   * **Start & Power On** will display the Console window and automatically power up the emulator, as if you had clicked the Console's green **POWER ON** button.
   * **Start - Powered Off** will simply display the Console window without powering up the emulator. This button is useful if you want to make configuration changes to the emulator, as those can only be made while the emulator is in a powered-off state.
 
-The Console is a small control panel with several buttons and lights. The **HALT**, **CARD LOAD SELECT**, **LOAD**, **POWER ON**, and **POWER OFF** indicators are push buttons you can use to control the system. The rest of the indicators are lights controlled by the emulator. For a full description of the Console, see [Using the B5500 Console](WebUIUsingTheConsole.md).
+The Console is a small control panel with several buttons and lights. The **HALT**, **CARD LOAD SELECT**, **LOAD**, **POWER ON**, and **POWER OFF** indicators are push buttons you can use to control the system. The rest of the indicators are lights controlled by the emulator. For a full description of the Console, see [[Using the B5500 Console|WebUIUsingTheConsole]].
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Console.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Console.png)
+> ![B5500 emulator operator console](images/B5500-Console.png)
 
 To initialize the emulator, click the **POWER ON** button. The Console will display a brief lamp test. The **HALT** light will then illuminate, and several windows will open for the peripheral devices configured for the system -- SPO, card reader, line printer, etc.
 
@@ -36,7 +36,7 @@ The SPO (Supervisory Printer) window is the one you will typically use the most.
 
 # Halt/Loading the MCP #
 
-The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that followed it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [Cold Start process](WebUIGettingStarted#Cold-Starting_the_System.md).
+The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that followed it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [Cold Start process](#cold-starting-the-system).
 
 The B5500 supports two types of load. The primary one is from disk and the alternate is from cards, as controlled by the **CARD LOAD SELECT** push button. In its normal, unlit state, **CARD LOAD SELECT** causes the system to load 63 segments starting at segment 1 of Electronics Unit (EU) 0. When **CARD LOAD SELECT** is illuminated, the system loads one binary card from the primary card reader, CRA. Clicking the button toggles its state.
 
@@ -107,7 +107,7 @@ Once the date and time are properly set, you can begin to use the system. A numb
   * The [Narrative Description of the B5500 MCP](http://bitsavers.org/pdf/burroughs/B5000_5500_5700/1023579_Narrative_Description_Of_B5500_MCP_Oct66.pdf) gives a good overview of the MCP and how it works.
   * The [bitsavers index page for the B5000/B5500/B5700](http://www.bitsavers.org/pdf/burroughs/B5000_5500_5700/) lists a number of other documents, including reference manuals for the hardware and the compilers.
 
-For more information on operating the SPO, and an overview of MCP commands for the SPO, see the [Using the SPO](WebUIUsingTheSPO.md) page.
+For more information on operating the SPO, and an overview of MCP commands for the SPO, see the [[Using the SPO|WebUIUsingTheSPO]] page.
 
 You can prepare "card decks" as ordinary text files on your workstation and read them using one of the card reader peripherals, `CRA` or `CRB`. Our convention is to use a file extension of `.card` for these files, but the emulator applies no significance to the manner in which the files are named. The 64 valid ASCII characters you can use with the emulator are:
 

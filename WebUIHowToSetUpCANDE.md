@@ -8,14 +8,14 @@ This page describes how to add timesharing features to an existing emulator envi
 
 ## Prerequisites ##
 
-The procedure described below assumes you have the retro-B5500 emulator installed and set up with the default DCMCP (Datacom MCP) software as described in [WebUI Getting Started](WebUIGettingStarted.md).
+The procedure described below assumes you have the retro-B5500 emulator installed and set up with the default DCMCP (Datacom MCP) software as described in [[WebUI Getting Started|WebUIGettingStarted]].
 
 Before proceeding, you should have a basic familiarity with the emulator, SPO, card reader, and tape drive. See the following pages for information on these topics:
 
-  * [Running the Emulator](WebUIRunningTheEmulator.md)
-  * [Using the SPO](WebUIUsingTheSPO.md)
-  * [Using the Card Reader](WebUIUsingTheCardReader.md)
-  * [Using the Magnetic Tape Drive](WebUIUsingTheMagTapeDrive.md)
+  * [[Running the Emulator|WebUIRunningTheEmulator]]
+  * [[Using the SPO|WebUIUsingTheSPO]]
+  * [[Using the Card Reader|WebUIUsingTheCardReader]]
+  * [[Using the Magnetic Tape Drive|WebUIUsingTheMagTapeDrive]]
 
 ## Background ##
 
@@ -53,7 +53,7 @@ CANDE consists of a main program (`CANDE/TSHARER`) and numerous helper programs 
 Once you have the necessary software loaded, you will need to set up two configuration files:
 
   * **`SYSTEM/DISK`** describes the data communications circuit and station environment, and is used only by the TSMCP. Since the web-based emulator currently supports only one terminal device, that configuration file has a fixed configuration, as shown below. This file is maintained by the program `SYSDISK/MAKER`.
-  * **`USER/CANDE`** defines the remote users. This file is used by CANDE. It is binary file containing the user's login name, password, and per-account information. This file is maintained by the program `USERS/CANDE`.
+  * **`USERS/CANDE`** defines the remote users. This file is used by CANDE. It is a binary file containing the user's login name, password, and per-account information. This file is maintained by the program `USER/CANDE`.
 
 CANDE only runs under the TSMCP, so the next requirement is to Halt/Load the system under that MCP. TSMCP also requires a different set of System Intrinsics. After creating the two files above, you must specify the new MCP and Intrinsics files to the system and Halt/Load the system to initiate the TSMCP.
 
@@ -112,7 +112,7 @@ There are a few additional options for configuring user accounts. The `USER/CAND
 
 ## Loading the System Software Files ##
 
-The next step is to load the necessary files from the Mark XIII `SYSTEM` tape image file. You should already have this file from the original setup for the DCMCP, as described in [WebUI Getting Started](WebUIGettingStarted.md).
+The next step is to load the necessary files from the Mark XIII `SYSTEM` tape image file. You should already have this file from the original setup for the DCMCP, as described in [[WebUI Getting Started|WebUIGettingStarted]].
 
 First, Halt/Load the system to the DCMCP and set the date and time as necessary. You can also do the following steps under the TSMCP, but you will still need to Halt/Load after building the configuration files.
 
@@ -135,7 +135,7 @@ Copying the files to disk will take a few minutes and output many messages to th
 If you wish to do a more targeted load, you will need the following files:
 
 ```
-    CC ADD FROM SYSTEM TSS/MCP, TSS/INT, USERS/CANDE, SYSDISK/MAKER, -
+    CC ADD FROM SYSTEM TSS/MCP, TSS/INT, USER/CANDE, SYSDISK/MAKER, -
        CANDE/TSHARER, FIND/DISK, GUARD/DISK, =/CANDE; END
 ```
 
@@ -205,7 +205,7 @@ This indicates that CANDE is running and ready for use.
 
 # Using CANDE #
 
-A typical B5500 timesharing system supported 20-30 users. The web-based emulator supports only one terminal, though, so only one user at a time can be signed on to CANDE in this environment. More information on using the emulated terminal can be found in the [Using Datacom](WebUIUsingDatacom.md) wiki page.
+A typical B5500 timesharing system supported 20-30 users. The web-based emulator supports only one terminal, though, so only one user at a time can be signed on to CANDE in this environment. More information on using the emulated terminal can be found in the [[Using Datacom|WebUIUsingDatacom]] wiki page.
 
 Note that six of the 64 characters in the B5500 character set were used as control characters by the teletype adapter hardware, and could not be used for their normal purpose in user program text and output messages:
 

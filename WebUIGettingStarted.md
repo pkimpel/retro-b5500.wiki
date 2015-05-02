@@ -16,11 +16,11 @@ A user interface (UI) is the external representation the system and provides the
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the following sections:
 
-  * Use a suitable web browser -- at present, that means Mozilla Firefox or Google Chrome. See [The Web Browser](WebUIGettingStarted#The_Web_Browser.md) below for details.
-  * Download and set up the emulator files on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](WebUIGettingStarted#The_Web_Server.md) and [The Emulator Files](WebUIGettingStarted#The_Emulator_Files.md) below for details.
-  * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](WebUIGettingStarted#The_Burroughs_B5500_Software.md) below for details.
-  * Configure the system components and create the disk subsystem. See [Configure the System](WebUIGettingStarted#Configure_the_System.md) below for details.
-  * Cold Start the disk subsystem and load the system software to it. See [Initialize the System](WebUIGettingStarted#Initialize_the_System.md) below for details.
+  * Use a suitable web browser -- at present, that means Mozilla Firefox or Google Chrome. See [The Web Browser](#the-web-browser) below for details.
+  * Download and set up the emulator files on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
+  * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](#the-burroughs-b5500-software) below for details.
+  * Configure the system components and create the disk subsystem. See [Configure the System](#configure-the-system) below for details.
+  * Cold Start the disk subsystem and load the system software to it. See [Initialize the System](#initialize-the-system) below for details.
   * In your web browser, access the **`webUI/B5500Console.html`** home page from the web server to run the emulator.
 
 
@@ -51,7 +51,7 @@ As of this writing, the emulator has been tested with and works with Mozilla Fir
 ## The Web Server ##
 
 The emulator must be hosted on a web server. You will not be able to run the emulator simply by opening files in your browser from your local file system. The web server can run on your local system and serve files from there, but the emulator files must be served to the browser over HTTP.
-See [Establish the Web Server](WebUIGettingStarted#Establish_the_Web_Server.md)
+See [Establish the Web Server](#establish-the-web-server)
 below for more details.
 
 If you need a small, simple web server to host the emulator locally, we have had good success with **`mongoose`** (https://github.com/valenok/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is extremely easy to set up. Under Windows, it can run as either a user program or as a service.
@@ -62,7 +62,7 @@ As an alternative to setting up and operating your own web server, you are welco
 
 If you choose to use this web site, or any other site that is already set up to serve the emulator files, rather than your own web server, you can skip the next section on downloading the emulator files.
 
-Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser supports the HTML5 "application cache" standard and is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [Using the Console](WebUIUsingTheConsole.md) for details on how this works.
+Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser supports the HTML5 "application cache" standard and is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [[Using the Console|WebUIUsingTheConsole]] for details on how this works.
 
 ## The Emulator Files ##
 
@@ -73,7 +73,7 @@ The web-based emulator is hosted in two directories (folders) of files:
 
 A third directory, **`tools/`** contains standalone utilities that can be used to maintain and examine the emulator environment. This directory also contains a few standard card decks that are used with the emulator:
 
-  * **[COLDSTART-XIII.card](http://www.phkimpel.us/B5500/tools/COLDSTART-XIII.card)**: This contains the card images necessary to Cold Start the disk subsystem and load an initial set of system files. It consists of two standalone card-load programs and their parameter cards. You may use this as is, or as a base to create a customized load deck. See [Initialize the System](WebUIGettingStarted#Initialize_the_System.md) below for details on its use.
+  * **[COLDSTART-XIII.card](http://www.phkimpel.us/B5500/tools/COLDSTART-XIII.card)**: This contains the card images necessary to Cold Start the disk subsystem and load an initial set of system files. It consists of two standalone card-load programs and their parameter cards. You may use this as is, or as a base to create a customized load deck. See [Initialize the System](#initialize-the-system) below for details on its use.
   * **[ESPOL-Binary-Card-Loader.card](http://www.phkimpel.us/B5500/tools/ESPOL-Binary-Card-Loader.card)**: This is a single binary-card image for the boot loader used with several card-load decks. Copies of this are already included in the Cold Start deck above.
   * **[CONTROL.DECK.card](http://www.phkimpel.us/B5500/tools/CONTROL.DECK.card)**: This is a single card image used to label a card reader for the MCP's "Load Control" (input spooling) utility.
   * **[END.CONTROL.card](http://www.phkimpel.us/B5500/tools/END.CONTROL.card)**: This is a single card image used to terminate use of Load Control on a card reader.
@@ -91,11 +91,11 @@ Burroughs became part of Unisys Corporation in 1986. Unisys still owns and maint
 
 The Burroughs Mark XIII software consists of three binary tape image files from a release in 1971. We are making these files available through a
 [page on our hosting service](http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html). Go to that page, review and accept the licensing terms (they are not onerous), and download one or more of the tape images. See
-[Download the B5500 System Software](WebUIGettingStarted#Download_the_B5500_System_Software.md) below for more instructions.
+[Download the B5500 System Software](#download-the-b5500-system-software) below for more instructions.
 
 You will need to download at least the `SYSTEM` tape image, which contains the MCP operating system, compilers, and utilities. The other two images, `SYMBOL1` and `SYMBOL2`, contain source code for the Mark XIII release, and are not necessary to run the emulator.
 
-Note that, while the emulator files are stored on the web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](WebUIGettingStarted#Cold-Starting_the_System.md), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
+Note that, while the emulator files are stored on the web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](#cold-starting-the-system), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
 
 
 # Setting Up the Emulator #
@@ -121,7 +121,7 @@ review and accept the Unisys licensing terms, and download the `SYSTEM` tape ima
 
 Unzip the downloaded files and store the resulting `.bcd` image files somewhere on your local workstation. You will need these files to initialize the disk subsystem, but they are not needed to run the emulator once the disk subsystem has been loaded.
 
-Even though the `.bcd` files are not needed to run the emulator, you will probably want to keep them available on your workstation. Not all of the files from these tapes need to be loaded when the system is initialized. You may load a minimal set of files at first, and then incrementally load additional files as needed using MCP `?LOAD` or `?ADD` control cards as discussed under [Loading the System Files](WebUIGettingStarted#Loading_the_System_Files.md) below.
+Even though the `.bcd` files are not needed to run the emulator, you will probably want to keep them available on your workstation. Not all of the files from these tapes need to be loaded when the system is initialized. You may load a minimal set of files at first, and then incrementally load additional files as needed using MCP `?LOAD` or `?ADD` control cards as discussed under [Loading the System Files](#loading-the-system-files) below.
 
 ## Initialize the System ##
 
@@ -144,7 +144,7 @@ Finally, different web browsers store their IndexedDB databases differently. A d
 
 When first starting out with the emulator, the easiest approach is to allow the emulator to create a default system and disk configuration. This will occur automatically the first time you "power on" the emulator unless you take specific steps beforehand to set up a non-default configuration. The default configuration can be easily changed after it is created. In addition, you can create and maintain multiple configurations, and switch among them.
 
-See the [Configuring the System](WebUIConfiguringTheSystem.md) page for information on establishing a non-default configuration and modifying a configuration once it is established. The remainder of this section will describe how to proceed with a default initial configuration, and assumes you are installing the emulator on your workstation for the first time.
+See the [[Configuring the System|WebUIConfiguringTheSystem]] page for information on establishing a non-default configuration and modifying a configuration once it is established. The remainder of this section will describe how to proceed with a default initial configuration, and assumes you are installing the emulator on your workstation for the first time.
 
 To begin, load the emulator home page into your web browser.  If you are running your own web server, access the `B5500Console.html` page in the `webUI/` directory. If you are running the emulator from our hosting site, simply go to
 
@@ -152,34 +152,34 @@ To begin, load the emulator home page into your web browser.  If you are running
 
 The home page will look similar to this:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Home-Page.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Home-Page.png)
+> ![B5500 emulator site home page](images/B5500-Home-Page.png)
 
 The home page has two buttons, each of which will start the emulator and open a window for the Operator Console:
 
   * **Start & Power On** will display the Console window and automatically power up the emulator, as if you had clicked the Console's green **POWER ON** button.
   * **Start - Powered Off** will simply display the Console window without powering up the emulator. This button is useful if you want to make configuration changes to the emulator, as those can only be made while the emulator is in a powered-off state.
 
-The Console is a small control panel with several buttons and lights. The layout and function of this panel is described in the [Using the B5500 Console](WebUIUsingTheConsole.md) page.
+The Console is a small control panel with several buttons and lights. The layout and function of this panel is described in the [[Using the B5500 Console|WebUIUsingTheConsole]] page.
 
 Next, if you did not choose to power on the emulator when opening the Console window, click the green **POWER ON** button on the Console. It will illuminate.
 
 Regardless of the method that was used to power on the emulator, it will now attempt to open its configuration database, and finding that it does not exist, will display an alert similar to this:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/System-Config-Does-Not-Exist.PNG
+> ![No configuration database alert dialog](images//System-Config-Does-Not-Exist.PNG)
 
 In order to proceed with the initialization, click the **OK** button. The emulator will create its configuration database, store a default configuration named `Default` in it, and then display the following confirmation:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/Configuration-Default-Created.PNG
+> ![Default configuration created dialog])images/Configuration-Default-Created.PNG)
 
 When you click the **OK** button on this confirmation to continue, the emulator will proceed with its internal initialization and open several sub-windows for the peripheral I/O devices. When it attempts to initialize the disk subsystem (which does not have a window), it will find that the IndexedDB database for that subsystem does not exist and display the following alert:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/Disk-Config-Does-Not-Exist.PNG
+> ![No disk subsystem database alert dialog](images/Disk-Config-Does-Not-Exist.PNG)
 
-> Note that this alert is posted to the main Operator Console window and may be obscured by other windows which have opened. You may need to bring the Operator Console window to the foreground in order to see this alert.
+> Note that this alert is posted to the main Operator Console window and may be obscured by other windows that have opened. You may need to bring the Operator Console window to the foreground in order to see this alert.
 
 Click the **OK** button on this alert to continue. The emulator will create a default disk subsystem named `B5500DiskUnit` and display this confirmation:
 
-> https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/Disk-Config-Created.PNG
+> ![Disk subsystem created alert dialog](images/Disk-Config-Created.PNG)
 
 Clicking **OK** on the confirmation will allow the emulator to finish its initialization and open any additional windows for the peripheral I/O devices. The entire process should take only a few seconds. You are now ready to Cold Start the disk subsystem and load the system software.
 
@@ -206,7 +206,7 @@ The IndexedDB database will generally use only the physical disk space needed to
 
 Additional EUs, to a maximum of 20, may be added to the disk subsystem. The default system configuration has one Disk File Control, DKA. A second control, DKB may be added to the configuration, which will allow two disk I/Os to take place simultaneously, as long as they are to different EUs. Systems with two controls and multiple EUs may also include a Disk File Exchange (DFX), which will allow either control to access any EU. Enabling the DFX will limit the usable number of EUs to a maximum of 10, however.
 
-See the [Configuring the System](WebUIConfiguringTheSystem.md) page for more information on configuring additional disk units and system components, creating multiple system configurations, and creating multiple disk subsystems.
+See the [[Configuring the System|WebUIConfiguringTheSystem]] page for more information on configuring additional disk units and system components, creating multiple system configurations, and creating multiple disk subsystems.
 
 ### Cold-Starting the System ###
 
@@ -220,17 +220,22 @@ Initializing the disk subsystem on a real B5500 involved loading two bootstrap p
 
 Before proceeding with this section, you must have completed the following:
 
-  * You must have established an initial system configuration and disk subsystem, as described above under [Initialize the System](WebUIGettingStarted#Initialize-the-System.md). You can use the automatically-created default configuration or a custom one you have created, but it must exist first. If you just initialized the system as described in the previous sections, simply continue from that point.
+  * You must have established an initial system configuration and disk subsystem, as described above under [Initialize the System](#initialize-the-system). You can use the automatically-created default configuration or a custom one you have created, but it must exist first. If you just initialized the system as described in the previous sections, simply continue from that point.
   * You must have downloaded at least the `SYSTEM` tape image, as described in earlier sections, and have that tape image available on your workstation. The name of this tape image as downloaded from our hosting site is `B5500-XIII-SYSTEM-adc00257.bcd`.
   * You must have the Cold Start deck available on your workstation. You can copy this file from the `tools/` directory of the emulator files, or [download it from our hosting site](http://www.phkimpel.us/B5500/tools/COLDSTART-XIII.card).
 
-If you wish to customize the parameter cards in the Cold Start deck, do so before proceeding further. A description of the parameter cards can be found in the [B5500 MCP Operations Manual](http://bitsavers.org/pdf/burroughs/B5000_B5500_B5700/1024916_B5500_B5700_OperMan_Sep68.pdf), starting on page 3-14 ("Card Load Select Programs"). Be careful not to alter the card images containing object code for the programs. Note that the two binary bootstrap card images in this deck are each 160 characters long, and each must be fully contained on one text line.
+If you wish to customize the parameter cards in the Cold Start deck, do so before proceeding further. A description of the parameter cards can be found in the [B5500 MCP Operations Manual](http://bitsavers.org/pdf/burroughs/B5000_B5500_B5700/1024916_B5500_B5700_OperMan_Sep68.pdf), starting on page 3-14 ("Card Load Select Programs"). Be careful not to alter the card images containing object code for the programs. Note that the two binary bootstrap card images at the start of each of the loaders are each 160 characters long, and each must be fully contained on one text line.
+
+The two parameter cards in the coldstart deck you probably will want to change are:
+
+  * **ESU** make sure the number on this card matches the number of disk Electronic Units (EUs) in your hardware configuration. See the Operations Manual above on how this number should be specified on the card.
+  * **DATE** You may wish to set today's date during the load, but this can be changed after the system does its initial halt/load.
 
 The following steps accomplish the Cold Start:
 
   1. If the emulator is not already powered on, do so now.
-  1. Load the Cold Start deck into the card reader, CRA, and make it ready. See the [Using the Card Reader](WebUIUsingTheCardReader.md) page for instructions on how to load a file from your workstation as a card deck into the reader and make the reader ready.
-  1. Load the `SYSTEM` tape into the tape drive and make it ready. See [Using the Magnetic Tape Drive](WebUIUsingTheMagTapeDrive.md) for instructions on how to load a tape image file into a tape drive and make the drive ready. If your configuration has more than one tape drive, the image may be loaded into any of them.
+  1. Load the Cold Start deck into the card reader, CRA, and make it ready. See the [[Using the Card Reader|WebUIUsingTheCardReader]] page for instructions on how to load a file from your workstation as a card deck into the reader and make the reader ready.
+  1. Load the `SYSTEM` tape into the tape drive and make it ready. See [[Using the Magnetic Tape Drive|WebUIUsingTheMagTapeDrive]] for instructions on how to load a tape image file into a tape drive and make the drive ready. If your configuration has more than one tape drive, the image may be loaded into any of them.
   1. On the Operator Console window, click the yellow **CARD LOAD SELECT** button so that it is illuminated.
   1. On the Operator Console window, click the black **LOAD** button. You should see the reader begin reading cards. If nothing happens, make sure you have the correct deck loaded into the reader and that the reader is in a ready status. If necessary, fix any problems, click **HALT** on the Console, and click **LOAD** again.
   1. The reader will stop about half-way through the deck, after reading the COLD loader program and its parameter cards. It will create the new file system on the disk, store the options specified on the parameter cards, print the message "`DIRECTRY BUILT`" on the SPO, and halt. This completes the first phase of the Cold Start, which should take less than 30 seconds.
@@ -267,7 +272,7 @@ To set the date, use the `DT` command, specifying the date in mm/dd/yy format. C
 To terminate the command, either click the **END OF MESSAGE** button on the SPO or press **Enter** on your keyboard. The MCP will respond with a message indicating the new date.
 
 The time is set in a similar manner using the `TR` command, specifying the time as a four-digit number in 24-hour format:
-000000000000............
+
 ```
     TR 1936
 ```
@@ -306,7 +311,11 @@ To specify the name of the Intrinsics file, use the `CI` SPO command, thus:
 
 You should only need to do this once. The MCP will store the name with the other system options on disk and automatically load the Intrinsics from that file after subsequent halt/loads.
 
-The system and MCP are now ready for use. For additional information on using the SPO, see the [Using the SPO](WebUIUsingTheSPO.md) page. For a general overview of emulator and MCP operations, see the [Running the Emulator](WebUIRunningTheEmulator.md) page.
+> Note that some browsers have a limit on the amount of physical disk space an IndexedDB database may use without approval from the user. This limit varies, but is often in the range of 10-50MB. It is not unusual to hit this limit during the initial load of the system files.
+
+> If during this load you notice that the emulator appears to hang, check the home page window for an alert requesting permission to use more disk space. Since other windows, such as the operator console and SPO, are often on top of the home page window, this alert may not be visible until the home page is brought to the top and given the focus. Once you give the browser approval to use more space, the emulator should resume normal operation. In our experience, this approval only needs to be given once per disk subsystem.
+
+The system and MCP are now ready for use. For additional information on using the SPO, see the [[Using the SPO|WebUIUsingTheSPO]] page. For a general overview of emulator and MCP operations, see the [[Running the Emulator|WebUIRunningTheEmulator]] page.
 
 ### Loading Additional System Files ###
 
@@ -340,12 +349,12 @@ A control card command can be continued across multiple card images by terminati
 
 All files having the same first or last identifier in their file name may be loaded by specifying _MFID_`/=` or `=/`_FID_, where _MFID_ is the "multi-file identifier" and _FID_ is the "file identifier" portion of a file name, respectively. All files from a tape can be loaded by specifying `=/=`. Library/Maintenance will not overwrite certain critical system files, such as the currently running MCP, the Intrinsics, or the system log.
 
-See [Using the Magnetic Tape Drive](WebUIUsingTheMagTapeDrive.md) for more information on how to mount tape images onto a tape drive. See Section 4, and in particular page 4-15 ff, in http://bitsavers.org/pdf/burroughs/B5000_5500_5700/1024916_B5500_B5700_OperMan_Sep68.pdf for more information on control card syntax and the Library/Maintenance commands.
+See [[Using the Magnetic Tape Drive|WebUIUsingTheMagTapeDrive]] for more information on how to mount tape images onto a tape drive. See Section 4, and in particular page 4-15 ff, in http://bitsavers.org/pdf/burroughs/B5000_5500_5700/1024916_B5500_B5700_OperMan_Sep68.pdf for more information on control card syntax and the Library/Maintenance commands.
 
 
 # Next Steps #
 
-See [WebUI Running the Emulator](WebUIRunningTheEmulator.md) for detailed instructions on how to start the emulator and run the emulated B5500 system.
+See [[WebUI Running the Emulator|WebUIRunningTheEmulator]] for detailed instructions on how to start the emulator and run the emulated B5500 system.
 
 See [the Burroughs documents at bitsavers.org](http://bitsavers.org/pdf/burroughs/B5000_5500_5700/) for copies of the original Burroughs manuals and other reference information on the B5500 system.
 

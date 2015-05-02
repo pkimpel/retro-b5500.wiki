@@ -24,7 +24,7 @@ Therefore, we have decided to punt and implement a datacom interface for a _sing
 
 The window for the terminal interface we have developed for the web-based emulator looks like this:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Datacom-Terminal.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-Datacom-Terminal.png)
+> ![B5500 emulator data communications terminal screenshot](images/B5500-Datacom-Terminal.png)
 
 You type messages into this window, and the window displays the system's responses -- all at ten characters per second -- just like any good 1960s terminal would do.
 

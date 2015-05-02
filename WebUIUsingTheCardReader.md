@@ -8,14 +8,14 @@ A B5500 system could have one or two card readers, identified as `CRA` and `CRB`
 
 Here is a view of either a B124 or B129 reader (they were physically identical, differing only in speed) at Stanford University in California, probably during the mid-1960s:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-at-Stanford.jpg](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-at-Stanford.jpg)
+> ![B5500 card reader at Stanford 1960s](images/B5500-at-Stanford.jpg)
 
 
 # Background #
 
 The card reader interface we have developed for the web-based emulator is modeled after the 1400 card-per-minute B129. This interface opens in a separate window when the **POWER ON** button is activated on the emulator console:
 
-> ![https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-CardReader.png](https://googledrive.com/host/0BxqKm7v4xBswRjNYQnpqM0ItbkU/B5500-CardReader.png)
+> ![B5500 emulator card reader interface screenshot](images/B5500-CardReader.png)
 
 The B129 had additional buttons and lamps related to the mechanical issues of reading cards (e.g., feed and read check indicators), but these controls are not relevant to operation under the emulator.
 
