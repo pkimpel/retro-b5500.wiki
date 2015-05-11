@@ -228,7 +228,7 @@ If you wish to customize the parameter cards in the Cold Start deck, do so befor
 
 The two parameter cards in the coldstart deck you probably will want to change are:
 
-  * **ESU** make sure the number on this card matches the number of disk Electronic Units (EUs) in your hardware configuration. See the Operations Manual above on how this number should be specified on the card.
+  * **ESU** make sure the number on this card matches the number of disk Electronic Units (EUs) in your hardware configuration. See the _Operations Manual_ above on how this number should be specified on the card.
   * **DATE** You may wish to set today's date during the load, but this can be changed after the system does its initial halt/load.
 
 The following steps accomplish the Cold Start:
