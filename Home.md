@@ -1,3 +1,19 @@
-Welcome to the retro-b5500 wiki!
+# Retro-B5500 Project Wiki #
 
-> NOTE: This project is still in the process of being set up on GitHub, so the wiki may not be complete or properly linked in places.
+This wiki contains set-up and operating instructions for the retro-b5500 emulator.
+
+Click on a link below or select from the table of contents to the right to show a wiki page:
+
+  * Set Up
+      * [[Getting Started|WebUIGettingStarted]]
+      * [[Configuring the System|WebUIConfiguringTheSystem]]
+      * [[Set up CANDE Timesharing|WebUIHowToSetUpCANDE]]
+  * Operations
+      * [[Running the Emulator|WebUIRunningTheEmulator]]
+      * [[Using the Operator Console|WebUIUsingTheConsole]]
+      * [[Using the SPO|WebUIUsingTheSPO]]
+      * [[Using the Card Reader|WebUIUsingTheCardReader]]
+      * [[Using the Card Punch|WebUIUsingTheCardPunch]]
+      * [[Using the Line Printer|WebUIUsingTheLinePrinter]]
+      * [[Using Magnetic Tape|WebUIUsingTheMagTapeDrive]]
+      * [[Using Datacom|WebUIUsingDatacom]]
