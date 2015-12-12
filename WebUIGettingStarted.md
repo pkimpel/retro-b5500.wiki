@@ -16,7 +16,7 @@ A user interface (UI) is the external representation the system and provides the
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the following sections:
 
-  * Use a suitable web browser -- at present, that means Mozilla Firefox or Google Chrome. See [The Web Browser](#the-web-browser) below for details.
+  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See [The Web Browser](#the-web-browser) below for details.
   * Download and set up the emulator files on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
   * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](#the-burroughs-b5500-software) below for details.
   * Configure the system components and create the disk subsystem. See [Create the Initial System Configuration](#create-the-initial-system-configuration) below for details.
@@ -46,7 +46,7 @@ The retro-B5500 emulator pushes the limits in several areas of current web-brows
   * `performance.now()` API
   * HTML `<meter>` element
 
-As of this writing, the emulator has been tested with and works with Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above).<sup>1</sup> Somewhat earlier versions of these browsers may also work. Apple Safari will not support the emulator, because it does not as yet support the IndexedDB API.<sup>2</sup> The emulator runs fine under Firefox or Chrome on a Macintosh, however. Microsoft Internet Explorer (at least through IE10) will not support the emulator. We have not yet tried Opera.
+As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10). We have not yet tried Opera.
 
 ## The Web Server ##
 
@@ -363,5 +363,3 @@ See [the Burroughs documents at bitsavers.org](http://bitsavers.org/pdf/burrough
 `____________`
 
 <sup>1</sup> Earlier versions of the emulator ran fine on Chrome 27 (the earliest version we tested), but somewhere around Chrome 30 the browser started crashing ("Aw, Snap!") while running the emulator. This appears to have been a problem with garbage collection, resulting in the browser running out of memory. The problem was resolved in mid-2014 with Chrome 35.
-
-<sup>2</sup> Apple Safari is rumored to have support for IndexedDB in version 8. See http://caniuse.com/#feat=indexeddb for the current status.

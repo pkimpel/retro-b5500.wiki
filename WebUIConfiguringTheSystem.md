@@ -151,7 +151,7 @@ Also note that most browsers have a limit on the amount of physical disk space a
 
 Finally, note that IndexedDB databases are subject to the "same-origin" policy within the browser. This means that access to an IndexedDB database is constrained in two ways:
 
-  1. You must use the same browser. IndexedDB implementations vary from browser to browser, and are likely incompatible with each other. An IndexedDB database created by Google Chrome cannot be accessed by Mozilla Firefox.
+  1. You must use the same browser. IndexedDB implementations vary from browser to browser, and are likely incompatible with each other. For example, an IndexedDB database created by Google Chrome cannot be accessed by Mozilla Firefox.
   1. You must access the web site hosting the emulator using the same host name and port number. For example, our hosting site for the emulator can be accessed using either `phkimpel.us` or `www.phkimpel.us` (we recommend the latter). Even though those two host names reference the same set of files on the same server, they are considered to be separate origins, and will have separate sets of IndexedDB databases. A disk subsystem created using the emulator loaded from one host name will be inaccessible to an emulator loaded from the other.
 
 
