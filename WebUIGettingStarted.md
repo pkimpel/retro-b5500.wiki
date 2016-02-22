@@ -17,11 +17,11 @@ A user interface (UI) is the external representation the system and provides the
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the following sections:
 
   * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See [The Web Browser](#the-web-browser) below for details.
-  * Download and set up the emulator files on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
+  * Download and set up the emulator files either in your local file system or on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
   * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](#the-burroughs-b5500-software) below for details.
   * Configure the system components and create the disk subsystem. See [Create the Initial System Configuration](#create-the-initial-system-configuration) below for details.
   * Cold Start the disk subsystem and load the system software to it. See [Cold-Starting the System](#cold-starting-the-system) below for details.
-  * In your web browser, access the **`webUI/B5500Console.html`** home page from the web server to run the emulator.
+  * In your web browser, access the **`webUI/B5500Console.html`** home page from your local file system or the web server to run the emulator.
 
 
 # What You Will Need #
@@ -29,7 +29,7 @@ To set up and use the web-based emulator, you will need to do the following thin
 To use the web-based emulator, you will need four things:
 
   1. A suitable web browser.
-  1. A web server configured to deliver files from the emulator directories (our hosting site is set up to do this).
+  1. Optionally, a web server configured to deliver files from the emulator directories (our hosting site is set up to do this). If you with to run the emulator locally, you can do so direclty from the local file system without a web server.
   1. A copy of the files in the `emulator/` and `webUI/` directories from the emulator release (our hosting site already has the current version of these, ready to use).
   1. A copy of the Burroughs B5500 system software.
 
@@ -50,13 +50,13 @@ As of this writing, the emulator has been tested and works in Mozilla Firefox (v
 
 ## The Web Server ##
 
-The emulator must be hosted on a web server. You will not be able to run the emulator simply by opening files in your browser from your local file system. The web server can run on your local system and serve files from there, but the emulator files must be served to the browser over HTTP.
+The emulator need not be hosted on a web server, but it is probably best to do so. You can run the emulator simply by opening the webUI/B5500Console.html in your browser from your local file system. If you use a web server, it can run on your local system and serve files from there, or you can access the emulator remotely over the Internet.
 See [Establish the Web Server](#establish-the-web-server)
 below for more details.
 
 If you need a small, simple web server to host the emulator locally, we have had good success with **`mongoose`** (https://github.com/valenok/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is extremely easy to set up. Under Windows, it can run as either a user program or as a service.
 
-As an alternative to setting up and operating your own web server, you are welcome to use a web site we have set up on a hosting service. Just point your browser to the following URL:
+As an alternative to setting up and operating your own web server or running from your local file system, you are welcome to use a web site we have set up on a hosting service. Just point your browser to the following URL:
 
 > http://www.phkimpel.us/B5500/
 
@@ -79,9 +79,9 @@ A third directory, **`tools/`** contains standalone utilities that can be used t
   * **[END.CONTROL.card](http://www.phkimpel.us/B5500/tools/END.CONTROL.card)**: This is a single card image used to terminate use of Load Control on a card reader.
 
 Recent releases of the emulator files can be obtained from
-[our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing). Each release is packaged as a separate `.zip` file.
+[our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing). Each release is packaged as a separate `.zip` file. You can also download releases from [our GitHub project repository](https://github.com/pkimpel/retro-b5500).
 
-If you use a web server that already has the emulator files set up, you do not need to download a separate copy of an emulator release. Unless you are running your web server on the same workstation as your web browser, you do not need to store the emulator scripts on your workstation.  You will need to download at least the Cold Start deck, though, which can be done using the link in the bullet list above.
+If you use a web server that already has the emulator files set up, you do not need to download a separate copy of an emulator release. Unless you are running your web server on the same workstation as your web browser, or you are running directly from your local file system, you do not need to store the emulator scripts on your workstation.  You will need to download at least the Cold Start deck, though, which can be done using the link in the bullet list above.
 
 ## The Burroughs B5500 Software ##
 
@@ -95,7 +95,7 @@ The Burroughs Mark XIII software consists of three binary tape image files from 
 
 You will need to download at least the `SYSTEM` tape image, which contains the MCP operating system, compilers, and utilities. The other two images, `SYMBOL1` and `SYMBOL2`, contain source code for the Mark XIII release, and are not necessary to run the emulator.
 
-Note that, while the emulator files are stored on the web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](#cold-starting-the-system), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
+Note that, while the emulator files may be stored on the web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](#cold-starting-the-system), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
 
 
 # Setting Up the Emulator #
@@ -112,6 +112,8 @@ If you wish to use your own web server, however, the general steps to set up the
   1. To support the off-line "application cache" capability, you may need to create a mapping in the server between the "`.appcache`" file extension and the "`text/cache-manifest`" MIME type.
   1. Download one of the emulator releases (the one with the highest release-number suffix is usually best) from [our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing).
   1. Unzip the release into the directory on your server's file system where the virtual directory is mapped. You will need the files from at least the **`emulator/`** and **`webUI/`** directories. Those directories should be created at the root of the virtual directory.
+
+If you wish to run the emulator directly from your file system, do only the last two steps above. You do not need to set up a virtual directory in this case.
 
 ## Download the B5500 System Software ##
 
@@ -138,6 +140,8 @@ This separation due to the same-origin policy also applies to a web server with 
 
 Both URLs reference the same physical server and web pages, but accessing the emulator through the two URLs will create two separate databases. We recommend you use the `www.phkimpel.us` hostname when accessing our hosting service.
 
+If you run the emulator directly from your local file system, the fully-qualified path name of the file with which you open the emulator in your browser effectively becomes the origin host name.
+
 Finally, different web browsers store their IndexedDB databases differently. A database created by one browser will be inaccessible to another, so you must use the same browser to run a given instance of the emulator. You may, of course, use different browsers to run separate instances of the emulator.
 
 ### Create the Initial System Configuration ###
@@ -146,7 +150,7 @@ When first starting out with the emulator, the easiest approach is to allow the 
 
 See the [[Configuring the System|WebUIConfiguringTheSystem]] page for information on establishing a non-default configuration and modifying a configuration once it is established. The remainder of this section will describe how to proceed with a default initial configuration, and assumes you are installing the emulator on your workstation for the first time.
 
-To begin, load the emulator home page into your web browser.  If you are running your own web server, access the `B5500Console.html` page in the `webUI/` directory. If you are running the emulator from our hosting site, simply go to
+To begin, load the emulator home page into your web browser.  If you are running your own web server or running the emulator from your local file system, access the `B5500Console.html` page in the `webUI/` directory. If you are running the emulator from our hosting site, simply go to
 
 > http://www.phkimpel.us/B5500/webUI/B5500Console.html
 
@@ -214,9 +218,9 @@ In B5500 parlance, a "Cold Start" is an initialization of the system that assume
 
 A real B5500 computer system arrived from the factory with nothing recorded on the disk units. A Cold Start is therefore necessary to create the MCP file system on the disk, establish an initial set of system operational settings, and load the MCP and its bootstrap program to the disk. In addition to initializing a new system, the Cold Start process can be used to reinitialize the disk for an existing system, or to recover from serious disk corruption. "Recover" in this case implies wiping out all of the data and reloading it from backup tapes.
 
-> _Note:_ The Cold Start process _does not check for a previously existing file system_. It unconditionally creates a new file system, destroying any previously-existing one. You must use the following process with care, especially when you have multiple disk subsystems defined. Make sure you are Cold Starting the correct one.
+> _Note:_ The Cold Start process _does not check for a previously existing MCP file system_. It unconditionally creates a new file system, destroying any previously-existing one. You must use the following process with care, especially when you have multiple disk subsystems defined. Make sure you are Cold Starting the correct one.
 
-Initializing the disk subsystem on a real B5500 involved loading two bootstrap programs from cards, the COLD loader and Tape-to-Disk loader. The COLD loader initialized the file system; the Tape-to-Disk loader copies the MCP operating system file from tape to the new file system and configures the bootstrap mechanism to find it. The emulator uses exactly the same process.
+Initializing the disk subsystem on a real B5500 involved loading two bootstrap programs from cards, the COLD loader and Tape-to-Disk loader. The COLD loader initializes the file system; the Tape-to-Disk loader copies the MCP operating system file from tape to the new file system and configures the bootstrap mechanism to find it. The emulator uses exactly the same process.
 
 Before proceeding with this section, you must have completed the following:
 

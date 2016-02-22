@@ -10,7 +10,7 @@ Beginning with release 1.00, the emulator can now run off-line, without access t
 
 # "Powering Up" the Emulator #
 
-The emulator is initiated from the `B5500Console.html` home page in the `webUI/` directory of the emulator files on your web server. If you are running the emulator from our hosting site, simply go to
+The emulator is initiated from the `B5500Console.html` home page in the `webUI/` directory of the emulator files on your web server or local file system. If you are running the emulator from our hosting site, simply go to
 
 > http://www.phkimpel.us/B5500/webUI/B5500Console.html
 

@@ -13,7 +13,7 @@ We have tried to be faithful to the design of the Console in our representation 
 
 There were lots more lights, buttons, and switches on the maintenance panels in the Display and Distribution (D&D) Unit, but those were intended for use in maintenance and diagnosing hardware problems, not operating the system. They were usually behind the D&D cabinet door, out of sight, and thanks to an interlock switch on the door, powered off.
 
-The Console is the central control for the web-based emulator. To display the Console, navigate to the emulator's home page, `B5500Console.html` in the `webUI/` directory of emulator files on your web server. If you are running the emulator from our hosting site, simply go to
+The Console is the central control for the web-based emulator. To display the Console, navigate to the emulator's home page, `B5500Console.html` in the `webUI/` directory of emulator files on your web server or your local file system. If you are running the emulator from our hosting site, simply go to
 
 > http://www.phkimpel.us/B5500/webUI/B5500Console.html
 
@@ -142,7 +142,7 @@ The emulator makes an effort to smooth out variations in delay timing by measuri
 
 # Operating the Emulator Off-line #
 
-Starting with release 1.00, the emulator supports an HTML5 feature known as the "Application Cache." This feature allows the emulator to be installed on your local workstation as a web application, and for it to function when your local workstation is not connected to a network, or is otherwise unable to contact the web server where the emulator is hosted.
+Starting with release 1.00, the emulator supports an HTML5 feature known as the "Application Cache." This feature allows the emulator to be installed within the browser on your local workstation as a web application, and for it to function when your local workstation is not connected to a network, or is otherwise unable to contact the web server where the emulator is hosted.
 
 Installation of the emulator files for off-line use is automatic. When operating your local workstation off line, you load the emulator into the browser exactly the same way as when on line, using a URL that addresses the `webUI/B5500Console.html` page at the server on which the emulator is hosted. The browser will recognize that it cannot contact the web server and will load the emulator files from its application cache. The rest of emulator operation is the same as when using it on line.
 
