@@ -3,7 +3,7 @@
 
 This page describes operation of the retro-B5500 emulator in a web browser. In order to use the emulator, it must first have been set up as described in [[WebUI Getting Started|WebUIGettingStarted]].
 
-Note that some web browsers, particularly Firefox, may slow the execution of their web pages when those pages are running in a non-active tab of a window. The emulator runs continuously, and has a performance throttling mechanism that attempts to run the emulated processors at their real B5500 speed. To keep this mechanism synchronized with real time, do not open the B5500 Console in a window where one of the other tabs is active. It is best to open the Console in its own window, or at least keep it as the active tab in its window. If you need to use the browser to access other sites at the same time the emulator is running, it is best to open separate browser windows to do so.
+Note that some web browsers, particularly Firefox, may slow the execution of their web pages when those pages are running in a non-active tab of a window. The emulator runs continuously, and has a performance throttling mechanism that attempts to run the emulated processors at real B5500 speed. To keep this mechanism synchronized with real time, do not open the B5500 Console in a window where one of the other tabs is active. It is best to open the Console in its own window, or at least keep it as the active tab in its window. If you need to use the browser to access other sites at the same time the emulator is running, it is best to open separate browser windows to do so.
 
 Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [[Using the Console|WebUIUsingTheConsole]] for details on how this works.
 
@@ -36,13 +36,13 @@ The SPO (Supervisory Printer) window is the one you will typically use the most.
 
 # Halt/Loading the MCP #
 
-The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that followed it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [[Cold Start process|WebUIGettingStarted#cold-starting-the-system]].
+The process of loading an operating system into a computer and initiating it is commonly referred to as "booting" the system. On the B5500 (and all Burroughs/Unisys systems that descended from it), the process is termed a "halt/load," after the two eponymous buttons on the Console. **HALT** stops the system. **LOAD** clears the registers and reads a bootstrap program into memory. The bootstrap for the MCP is known as the `KERNEL`. The MCP and `KERNEL` are placed on disk by the [[Cold Start process|WebUIGettingStarted#cold-starting-the-system]].
 
 The B5500 supports two types of load. The primary one is from disk and the alternate is from cards, as controlled by the **CARD LOAD SELECT** push button. In its normal, unlit state, **CARD LOAD SELECT** causes the system to load 63 segments starting at segment 1 of Electronics Unit (EU) 0. When **CARD LOAD SELECT** is illuminated, the system loads one binary card from the primary card reader, CRA. Clicking the button toggles its state.
 
 When the SPO window opens, it will print a short message indicating the emulator version. Please wait for this message to finish printing before attempting to load any program, including the MCP. The **LOAD** button will not function until the SPO is on line and goes to **REMOTE** status.
 
-To load the MCP from disk, make sure the **CARD LOAD SELECT** button is not activated (unlit), then click the **LOAD** button. Several white annunciator lights on the lower portion of the Console should blink. These annunciators are unique to the emulated Console and were not present on a real B5500.
+To load the MCP from disk, make sure the **CARD LOAD SELECT** button is not activated (unlit), then click the **LOAD** button. Several white annunciator lights on the lower portion of the Console should blink. These annunciators are an addition to the emulated Console and were not present on a real B5500.
 
 After a few seconds, a message similar to the following should start to appear on the SPO:
 
@@ -66,9 +66,9 @@ Depending on the state of two MCP options (`USE DATE` and `USE TIME`) stored in 
 
 # Setting the Date and Time #
 
-The B5500 did not have a persistent clock, just an interval timer. As a result, it was necessary to set the time, and perhaps the date, each time the system was halt/loaded. The two MCP options mentioned above could be set to require the operator to set the time and/or date before the MCP would exit its initialization mode and be ready to run user programs. The messages above indicate which of those options was set. Regardless of those option settings, it is always a good idea to set at least the time immediately after halt/loading the system.
+The B5500 did not have a persistent clock, just an interval timer. As a result, it was necessary to set the time, and perhaps the date, each time the system was halt/loaded. The MCP could be configured to require the operator to set the time and/or date before the MCP would exit its initialization mode and be ready to run user programs. The messages above indicate which of those options was set. Regardless of those option settings, it is always a good idea to set at least the time immediately after halt/loading the system.
 
-To help enforce that practice, we recommend that you require the time to be set (`SO USE TIME`), but not the date (`RO USE DATE`) at each halt/load. These option settings are established by the project's default Cold Start configuration, but you may change them after booting the MCP. With those option settings, the system will require you to set the time, but use it's prior date unless you change it. Until the time is set, the MCP will not recognize ready status on any of the peripherals except the SPO, and will not run any user programs.
+To help enforce that practice, we recommend that you require the time to be set (`SO USE TIME`), but not the date (`RO USE DATE`) at each halt/load. These option settings are established by the project's default Cold Start configuration, but you may change them after halt/loading the MCP. With `USE TIME` set and `USE DATE` reset, the system will require you to set the time, but use the date that was last set, unless you change it. Until the time is set, the MCP will not recognize ready status on any of the peripherals except the SPO, and will not run any user programs.
 
 The time is set with the `TR` command. To enter a command, click the **INPUT REQUEST** button on the SPO window. The button will illuminate. When that light goes out and the **REMOTE** button lights (which may take a second -- the MCP must first initiate an I/O to the SPO) enter the following, substituting your current time in 24-hour format.
 
@@ -78,7 +78,7 @@ The time is set with the `TR` command. To enter a command, click the **INPUT REQ
 
 The SPO will translate lower-case characters to upper case as you enter them -- you do not need to type commands in upper case. When you have finished entering the command, click the **END OF MESSAGE** button on the SPO window to terminate it. The system will respond by printing the new time on the SPO.
 
-The date is set using the `DT` command. The B5500 was not Year-2000 compliant -- almost no one was looking that far ahead in the 1960s. You can, of course, set a date using the last two digits of the current year (e.g., `13` for 2013), but the system will interpret that as 1913. The Mark XIII system files have dates in the 1970s, however, so to the system it will appear those files have been created some 60 years in the future.
+The date is set using the `DT` command. The B5500 was not Year-2000 compliant -- almost no one was looking that far ahead in the 1960s. You can, of course, set a date using the last two digits of the current year (e.g., `13` for 2013), but the system will interpret that as 1913. The Mark XIII system files have dates in the 1970s, however, so to the system it would appear those files have been created some 60 years in the future.
 
 We recommend that you subtract 30 or 40 years from the current date (yielding one in the 1970s or '80s) and use that. Note that the day of week calculated by the system in this case will be incorrect for a 21st century year.
 
@@ -109,7 +109,7 @@ Once the date and time are properly set, you can begin to use the system. A numb
 
 For more information on operating the SPO, and an overview of MCP commands for the SPO, see the [[Using the SPO|WebUIUsingTheSPO]] page.
 
-You can prepare "card decks" as ordinary text files on your workstation and read them using one of the card reader peripherals, `CRA` or `CRB`. Our convention is to use a file extension of `.card` for these files, but the emulator applies no significance to the manner in which the files are named. The 64 valid ASCII characters you can use with the emulator are:
+You can prepare "card decks" as ordinary text files on your workstation and read them using one of the card reader peripherals, `CRA` or `CRB`. Our convention is to use a file extension of `.card` for these files, but the emulator does not attach any significance to the way files are named. The 64 valid ASCII characters you can use with the emulator are:
 
 ```
     0 1 2 3 4 5 6 7
@@ -157,17 +157,17 @@ To use the card reader:
   * Repeat as desired to add more "decks" to the input hopper.
   * Click the **START** button to make the reader ready. The **NOT READY** light will go out.
   * The MCP should sense the change in status within a second or two and start reading cards. The progress bar below the file selector indicates the relative number of cards remaining in the "input hopper." The last two cards that were read are shown in the box at the bottom of the card reader window.
-  * After the last card is read from the "input hopper" the reader will go not-ready and the **NOT READY** light will again illuminate.
+  * After the last card is read from the "input hopper" the reader will stop and the **NOT READY** light will again illuminate.
   * You can add more "decks" to the "input hopper" of the reader at any time. If the reader is currently reading cards, simply click the **STOP** button to make it not-ready, add more files to the input hopper as described above, and then click **START** to make it ready again. The MCP will automatically sense the status change and resume reading cards.
   * If a deck has control card errors, the MCP will stop reading cards and issue a message on the SPO. You have two choices:
     * Enter "`RY CRA`" (ready the reader) or "`CL CRA`" (clear the reader) on the SPO to abort the current "deck." The MCP will read cards without processing them until the next `?END` card and then resume processing the cards normally.
-    * Click **STOP** to make the reader not ready, then click the progress bar below the file selector. The reader will ask if you want to "empty the input hopper." If you click **OK**, the entire contents of the "input hopper" will be discarded. You can then fix the deck and reload it into the reader.
+    * Click **STOP** to make the reader not-ready, then click the progress bar below the file selector. The reader will ask if you want to "empty the input hopper." If you click **OK**, the entire contents of the "input hopper" will be discarded. You can then fix the deck and reload it into the reader.
 
 
 # Shutting Down the Emulator #
 
 When you are finished using the emulator, click the **HALT** button on the Console, then click **POWER OFF**. When **POWER OFF** is clicked, the emulator will close all peripheral device windows, but will leave the Console window open.
 
-These steps are not strictly necessary (you can just quit the browser), but they will insure that all outstanding I/Os are completed and the emulator comes to an orderly halt. It will also save you the trouble of closing all of those peripheral device windows manually, one at a time.
+These steps are not strictly necessary -- you can just quit the browser -- but they will insure that all outstanding I/Os are completed and the emulator comes to an orderly halt. It will also save you the trouble of closing all of those peripheral device windows manually, one at a time.
 
-If you want to restart the emulator later, you can leave the Console window open and simply click **POWER ON** when you are ready to resume. One reason to do this is to change the system configuration, which can only be down with the power off. All of the other windows in the currently-selected configuration are reopened when the emulator is reinitialized by the **POWER ON** button.
+If you want to restart the emulator later, you can leave the Console window open and simply click **POWER ON** when you are ready to resume. One reason to do this is to change the system configuration, which can only be done when the power is off. All of the peripheral device windows in the currently-selected configuration are reopened when the emulator is reinitialized by the **POWER ON** button.

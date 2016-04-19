@@ -23,7 +23,7 @@ The home page will look similar to this:
 
 On the home page, click one of the "Start" buttons. This will open a small window for the Console.
 
-  * The **Start & Power On** button will open the Console window and automatically power up the emulator, as if you had clicked the Console's green **POWER ON** button.
+  * The **Start & Power On** button will open the Console window and automatically power up the emulator, as if you had  subsequently clicked the Console's green **POWER ON** button.
   * The **Start - Powered Off** button will simply open the Console window without powering up the emulator. You may wish to use this button if you want to make configuration changes before running the emulator, as such changes can be made only when the emulator is in a powered-off state.
 
 Once the Console window is open, you may move it around on your screen, or even minimize it. Closing the Console window will implicitly halt the system and power down the emulator. The emulator will display a warning dialog if you attempt to close the Console window while the emulator is powered up.
@@ -31,12 +31,12 @@ Once the Console window is open, you may move it around on your screen, or even 
 
 # Layout of the Console #
 
-The Console is used to power the system on and off, initiate a load (boot) of the operating system, and halt the system. The A/B Normal/Control lights give a basic indication of system activity. All other operations are handled through the SPO.
+The Console is used to power the system on and off, initiate a load (boot) of the operating system, and halt the system. The A/B Normal/Control lights give a basic indication of system activity by showing when the two processors (A and B) are operating in Normal and Control State, respectively. All other operations are handled through the SPO.
 
 From left to right, the controls on the Console are:
 
   * **HALT** button -- clicking this red pushbutton halts the system. This initiates an immediate termination of all processing. The only way to continue after halting is to click **LOAD** and reboot the system. The button illuminates when power is on and the system is halted.
-  * **NOT READY** light -- this white indicator illuminates when one of the components of the system that did not have its own ready/not ready indicator is in a not-ready or off-line state. It applies to processors, I/O units, memory modules, and the first drum (if present). The emulator handles this in a similar manner. Clicking this light while power is on will produce a tape image of a full dump of memory in a separate browser window. This image can be saved as a text file and input later to the B5500 `DUMP/ANALYZE` utility. The dump can be generated at any time, even while the system is running. The emulator will illuminate this indicator if, at the time the system is powered on, any of the following conditions are true, as they will prevent the system either from booting or from supporting the MCP:
+  * **NOT READY** light -- this white indicator illuminates when one of the components of the system that did not have its own ready/not ready indicator is in a not-ready or off-line state. It applies to processors, I/O units, memory modules, and the first drum (if present). The emulator handles this in a similar manner and will illuminate this indicator if, at the time the system is powered on, any of the following conditions are true, as they will prevent the system either from booting or from supporting the MCP:
     * No Processor is enabled in the current configuration.
     * One of the enabled processors is not designated as P1, the control processor.
     * No I/O Control Units (channels) are enabled.
@@ -44,7 +44,7 @@ From left to right, the controls on the Console are:
     * The SPO device is not enabled in the configuration.
     * The DKA device (Disk File Control A) is not enabled in the configuration.
   * **MEMORY CHECK** -- this red light illuminates when a memory parity error is detected by either processor. The emulator does not presently generate memory parity errors, however.
-  * **LOAD** -- clicking this black pushbutton clears all registers in the system and initiates a load operation. When loading from disk, 63 sectors (1890 words) are read into memory starting at location 20 octal. When loading from cards, one binary card is read starting at location 20 octal. If the read is successful, Processor 1 then starts executing at that address.
+  * **LOAD** -- clicking this black pushbutton when the emulator is in a halted state clears all registers in the system and initiates a load operation. It is inoperative while the system is running. When loading from disk, 63 sectors (1890 words) are read into memory starting at location 20 octal. When loading from cards, one binary card is read into memory starting at location 20 octal. If the read is successful, Processor 1 then starts executing at that address.
   * **CARD LOAD SELECT** -- this yellow button/light controls whether a load operation reads from the first disk<sup>1</sup> or the first card reader. In its normal position, load is from disk. When pressed, the physical button latched inward and illuminated, enabling load from cards. In the web-based emulator, the state of the button toggles each time you click it, but the button only illuminates.
   * **A NORMAL** -- this yellow light illuminates when Processor A is operating in Normal State (i.e., running user code).
   * **A CONTROL** -- this yellow light illuminates when Processor A is operating in Control State (i.e., running MCP code).<sup>2</sup>
@@ -63,7 +63,7 @@ The emulator, like the B5500, is fairly robust. You can halt or power off the sy
 
 To reboot a running system, click **HALT** and then **LOAD**. You may halt the system and power it off, then power it back on and do a load without quitting the browser. In order to change the emulator configuration, you must halt and power down the emulator.
 
-You may move and resize the emulator windows in any way you wish, including the Console window. You may also minimize any of the windows, but _do not close the peripheral windows._ Closing one of those will render that device inoperable until the emulator is reinitialized with the **POWER ON** button. Closing the emulator window will abort the emulator.
+You may move and resize the emulator windows in any way you wish, including the Console window. You may also minimize any of the windows, but _do not close the peripheral windows._ Closing one of those will render that device inoperable until the emulator is reinitialized with the **POWER ON** button. Closing the Console window will halt and power down the emulator.
 
 Some web browsers, particularly Firefox, slow the execution of Javascript scripts while they run in a non-active tab of a window. The emulator has a performance throttling mechanism that attempts to run the B5500 processor at its real speed. To keep this mechanism from falling behind in terms of real time, avoid opening the B5500 Console in a window with multiple tabs where one of the other tabs is the active one. It is best to open the Console in its own window, or at least keep it as the active tab in a window. If you need to use the browser to access other web sites at the same time the emulator is running, we recommend that you open separate browser windows to do so.
 
@@ -72,7 +72,7 @@ See the [[Running the Emulator|WebUIRunningTheEmulator]] page for more informati
 
 # Emulator Features Added to the Console #
 
-Since the emulator is not a physical system, it is often difficult to tell exactly what is happening while it runs. To give a better view of what is happening within the system (and just because it was sort of a cool thing to do), the emulator displays a series of white annunciator lights in two rows below the standard buttons and lights. If you are a purist and don't want to see these additional lights, you can toggle their display off and on by clicking the Burroughs logo in the upper-right corner of the Console.
+Since the emulator is not a physical system, it is often difficult to tell exactly what is happening while it runs. To give a better view of what is happening within the system (and because it was sort of a cool thing to do), the emulator displays a series of white annunciator lights in two rows below the standard buttons and lights. If you are a purist and don't want to see these additional lights, you can toggle their display off and on by clicking the Burroughs logo in the upper-right corner of the Console.
 
 Clicking the retro-B5500 logo (or the plain B5500 logo if the Console is in purist mode) while the emulator power is off will open a sub-window from which you can examine and alter the system configuration. Processors, I/O Units, memory modules, peripheral devices, and a disk subsystem can be included or excluded from the configuration. Multiple, named configurations can be stored and recalled, so you can easily maintain different configurations for different purposes. You can also maintain multiple disk subsystems and switch among them. See [[Configuring the System|WebUIConfiguringTheSystem]] for details.
 
@@ -80,7 +80,7 @@ In non-purist mode, the Console displays the names of the current system configu
 
 The **MEMORY CHECK** indicator was a lamp and not a pushbutton on the B5500. If you click this lamp while the emulator is in a powered-on state, however, the Console will generate a full dump of processor and core memory state in a separate window. You may then save the contents of this window to a file or copy/paste it into another program for analysis. Simply close the window when you are finished with it.
 
-The **NOT READY** indicator was also a lamp and not a pushbutton on the B5500. If you click this lamp while the emulator is in a powered-on state, however, the Console will generate a tape image of full dump of core memory state in a separate window. This tape image can be read by the B5500 `DUMP/ANALYZE` utility. You may save the contents of this window to a text file or copy/paste it into another program for saving as a file that can be input to the dump analysis utility. Simply close the window when you are finished with it.
+The **NOT READY** indicator was also a lamp and not a pushbutton on the B5500. If you click this lamp while the emulator is in a powered-on state, however, the Console will generate a tape image of full dump of core memory state in a separate window. This tape image can be read and formatted by the B5500 `DUMP/ANALYZE` utility. You may save the contents of this window to a text file or copy/paste it into another program for saving as a file that can be input to the dump analysis utility. Simply close the window when you are finished with it.
 
 > Note: Prior to release 1.00, clicking the **NOT READY** indicator allowed you to toggle Processor B into and out of the current system configuration. With the implementation of the interface for system configuration in that release, however, this behavior has been replaced by the one described above. The number of processors in the system is now controlled through the configuration interface.
 
@@ -133,7 +133,7 @@ At the far right of the lower portion of the Console are two statistics that ind
   * **P1 Slack:** the exponential moving average for the percentage of time the emulated processor is delaying its execution in order to throttle its performance to that of a real B5500. Numbers closer to 100% indicate the processor emulation is using relatively small amounts of your workstation's physical processor. Numbers closer to zero indicate the emulator is unable to run at the speed of a real B5500.
   * **P1 Delay:** the exponential moving average amount of time (in milliseconds) that processor emulation is delayed during throttling, _in excess of_ the amount of time it requested to be delayed. This is somewhat an indication of how precise the Javascript `setTimeout()` mechanism is in your browser. This value may fluctuate in response to the intensity of the instruction stream, I/O activity, browser overhead (e.g., memory garbage collection), or interference from other programs running on your workstation. If this value continuously increases, however, it means that your workstation is unable to run the emulator at the speed of a B5500.
 
-HTLM5 standards specify that browsers must have a precision of at least four milliseconds, so you should see values no higher than the 3-4ms range for a compliant browser. Lower values are better, as all of the emulation takes place on one Javascript thread, and shorter delays allow the emulation to switch among processor and I/O tasks more efficiently.
+HTLM5 standards specify that `setTimeout()` for browsers must have a precision of at least four milliseconds, so you should see values no higher than the 3-4ms range for a compliant browser. Lower values are better, as all of the emulation takes place on one Javascript thread, and shorter delays allow the emulation to switch among processor and I/O tasks more efficiently.
 
 Beginning with emulator version 0.20, we use the Javascript `performance.now()` API to measure time more accurately, but that does not affect the precision of the Javascript `setTimeout()` function.
 
