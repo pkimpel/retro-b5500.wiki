@@ -20,7 +20,7 @@ The B487 was limited, however, by a very small buffer memory -- 420 characters t
 
 One problem with implementing a datacom interface in the web-based emulator is that web browsers act strictly as clients in a network connection, and what the emulator needs to do is act as a server. As a result, the web-based emulator cannot support something obvious, such as the Telnet protocol -- there just is not any way to get a browser to accept those connections as a server.
 
-Therefore, we have decided to punt and implement a datacom interface for a _single_ terminal within the browser environment itself. While internally this terminal implements much of the mechanism of the B487 and B249, on the surface it works somewhat like the SPO device. It has a terminal-like window that emulates a teletype device. The device has been assigned four buffer segments, or 112 characters of buffer memory. Ping-pong buffering is not currently supported.
+Therefore, we have decided to punt and implement a datacom interface for a _single_ terminal within the browser environment itself. While internally this terminal implements much of the mechanism of the B487 and B249, on the surface it works somewhat like the SPO device. It has a terminal-like window that emulates a teletype device. The device has been assigned two buffer segments, or 56 characters of buffer memory.<sup>1</sup> Ping-pong buffering is not currently supported.
 
 The window for the terminal interface we have developed for the web-based emulator looks like this:
 
@@ -75,3 +75,6 @@ You may move and resize the terminal window, and minimize it, but _do not close 
 When you resize the terminal window, the "paper" area will change size accordingly. If the window becomes too narrow for the current output, the output lines will be clipped on the right, although the output itself is unaffected and will reappear if the window is made larger. Below a certain minimum (and essentially usable) window size, the window contents will no longer resize and will be clipped.
 
 The area representing the "paper" for the terminal has a 5000-line scrollback. You can copy portions of this text using  ordinary click-and-drag functions of your pointing device. If you double-click anywhere in the text, however, the emulator will open a temporary window and copy the entire contents of the "paper" into it. From there, you can save the text in a file or copy/paste it into another application. When you have finished with the temporary window, simply close it.
+
+__________
+<sup>1</sup> The adapter buffer size was changed from 112 to 56 in release 1.04 to accommodate the R/C text editor, which runs under DCMCP.
