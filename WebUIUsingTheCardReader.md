@@ -96,7 +96,11 @@ The browser resets the file-picker control whenever the reader goes not ready, e
 
 ## Using the Keyin Window ##
 
-The **KEY IN DECK** button on the reader's panel offers a convenient way to append card images to the input hopper without preparing a file off-line and then loading it into the reader. When you click the button, a small sub-window will open. This window contains a text area in which you can key in the text of card images, one per line. Clicking the **Insert** button on the window will append the text you have entered to the end of the reader's input hopper.
+The **KEY IN DECK** button on the reader's panel offers a convenient way to append card images to the input hopper without preparing a file off-line and then loading it into the reader. When you click the button, a small sub-window will open. This window contains a text area in which you can key in the text of card images, one per line.
+
+> ![B5500 emulator card reader interface screen shot](images/B5500-CardReaderKeyin.png)
+
+Clicking the **Insert** button on the window will append the text you have entered to the end of the reader's input hopper.
 
 Clicking the **Cancel** button, or simply closing the window, will discard any text you have entered without appending it to the reader's input hopper.
 
