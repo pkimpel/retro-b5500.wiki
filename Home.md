@@ -1,6 +1,6 @@
 # Retro-B5500 Project Wiki #
 
-This wiki contains set-up and operating instructions for the retro-b5500 emulator.
+This wiki contains set-up and operating instructions for the retro-b5500 emulator, an implementation of the Burroughs B5500 comupter system.
 
 Click on a link below or select from the table of contents to the right to show a wiki page:
 

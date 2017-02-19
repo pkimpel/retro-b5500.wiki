@@ -17,11 +17,11 @@ A user interface (UI) is the external representation the system and provides the
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the following sections:
 
   * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See [The Web Browser](#the-web-browser) below for details.
-  * Download and set up the emulator files either in your local file system or on a web server. Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
+  * Download and set up the emulator files on a web server (or possibly on your local file system -- see below). Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
   * Download a copy of the Burroughs B5500 system software tape images from http://www.phkimpel.us/B5500/webSite/SoftwareRequest.html. See [The Burroughs B5500 Software](#the-burroughs-b5500-software) below for details.
   * Configure the system components and create the disk subsystem. See [Create the Initial System Configuration](#create-the-initial-system-configuration) below for details.
   * Cold Start the disk subsystem and load the system software to it. See [Cold-Starting the System](#cold-starting-the-system) below for details.
-  * In your web browser, access the **`webUI/B5500Console.html`** home page from your local file system or the web server to run the emulator.
+  * In your web browser, access the **`webUI/B5500Console.html`** home page from the web server (or possibly your local file system) to run the emulator.
 
 
 # What You Will Need #
@@ -29,7 +29,7 @@ To set up and use the web-based emulator, you will need to do the following thin
 To use the web-based emulator, you will need four things:
 
   1. A suitable web browser.
-  1. Optionally, a web server configured to deliver files from the emulator directories (our hosting site is set up to do this). If you with to run the emulator locally, you can do so direclty from the local file system without a web server.
+  1. Optionally, a web server configured to deliver files from the emulator directories (our hosting site is set up to do this). If you wish to run the emulator locally, you _may_ be able to do so directly from your local file system without a web server -- it depends on which web browser you are using.
   1. A copy of the files in the `emulator/` and `webUI/` directories from the emulator release (our hosting site already has the current version of these, ready to use).
   1. A copy of the Burroughs B5500 system software.
 
@@ -50,13 +50,13 @@ As of this writing, the emulator has been tested and works in Mozilla Firefox (v
 
 ## The Web Server ##
 
-The emulator need not be hosted on a web server, but it is probably best to do so. You can run the emulator simply by opening the webUI/B5500Console.html in your browser from your local file system. If you use a web server, it can run on your local system and serve files from there, or you can access the emulator remotely over the Internet.
+The emulator may not need to be hosted on a web server, but it is usually best to do so. Depending on the web browser you use, you _may_ be able to run the emulator simply by opening the webUI/B5500Console.html page in your browser from your local file system. If you use a web server, it can run on your local system and serve files from there, or you can access the emulator remotely over the Internet.
 See [Establish the Web Server](#establish-the-web-server)
-below for more details.
+below for more details. Note that the web server is used only to load the emulator into your browser -- the server is not accessed by your browser after that.
 
-If you need a small, simple web server to host the emulator locally, we have had good success with **`mongoose`** (https://github.com/valenok/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is extremely easy to set up. Under Windows, it can run as either a user program or as a service.
+If you need a small, simple web server to host the emulator locally, we have had good success with **`mongoose`** (https://github.com/cesanta/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is extremely easy to set up. Under Windows, it can run either on demand as a user program or as a Windows Service.
 
-As an alternative to setting up and operating your own web server or running from your local file system, you are welcome to use a web site we have set up on a hosting service. Just point your browser to the following URL:
+As an alternative to setting up and operating your own web server, you are welcome to use a web site we have set up on a hosting service. Just point your browser to the following URL:
 
 > http://www.phkimpel.us/B5500/
 
@@ -95,7 +95,7 @@ The Burroughs Mark XIII software consists of three binary tape image files from 
 
 You will need to download at least the `SYSTEM` tape image, which contains the MCP operating system, compilers, and utilities. The other two images, `SYMBOL1` and `SYMBOL2`, contain source code for the Mark XIII release, and are not necessary to run the emulator.
 
-Note that, while the emulator files may be stored on the web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](#cold-starting-the-system), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
+Note that, while the emulator files are typically loaded from a web server, the system software (and any other B5500 files you create within the emulator) will be stored locally on your workstation in a browser database, not on the web server. The [Cold Start process, discussed below](#cold-starting-the-system), is used to read these images and load them to the emulated disk subsystem within your web browser. We have also developed some utilities that will read and decode the data on these tape images. Those can be found in the **`tools/`** directory.
 
 
 # Setting Up the Emulator #
@@ -113,7 +113,7 @@ If you wish to use your own web server, however, the general steps to set up the
   1. Download one of the emulator releases (the one with the highest release-number suffix is usually best) from [our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing).
   1. Unzip the release into the directory on your server's file system where the virtual directory is mapped. You will need the files from at least the **`emulator/`** and **`webUI/`** directories. Those directories should be created at the root of the virtual directory.
 
-If you wish to run the emulator directly from your file system, do only the last two steps above. You do not need to set up a virtual directory in this case.
+If your browser supports the ability to run the emulator directly from your file system and you want to run it that way, do only the last two steps above. You do not need to set up a virtual directory in this case.
 
 ## Download the B5500 System Software ##
 
@@ -140,7 +140,7 @@ This separation due to the same-origin policy also applies to a web server with 
 
 Both URLs reference the same physical server and web pages, but accessing the emulator through the two URLs will create two separate databases. We recommend you use the `www.phkimpel.us` hostname when accessing our hosting service.
 
-If you run the emulator directly from your local file system, the fully-qualified path name of the file with which you open the emulator in your browser effectively becomes the origin host name.
+If your browser supports running the emulator directly from your local file system, the fully-qualified path name of the `webUI/B5500Console.html` file with which you load the emulator effectively becomes the origin host name.
 
 Finally, different web browsers store their IndexedDB databases differently. A database created by one browser will be inaccessible to another, so you must use the same browser to run a given instance of the emulator. You may, of course, use different browsers to run separate instances of the emulator.
 
