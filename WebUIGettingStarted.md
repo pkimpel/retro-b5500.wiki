@@ -14,7 +14,7 @@ A user interface (UI) is the external representation the system and provides the
 
 ## Quick-start Overview ##
 
-To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the following sections:
+To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the sections below:
 
   * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See [The Web Browser](#the-web-browser) below for details.
   * Download and set up the emulator files on a web server (or possibly on your local file system -- see below). Alternatively, you can use our hosting service at http://www.phkimpel.us/B5500/. See [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files) below for details.
@@ -42,11 +42,11 @@ The retro-B5500 emulator pushes the limits in several areas of current web-brows
   * `IndexedDB` API (used to support the Head-per-Track disk subsystem)
   * `ArrayBuffer`, `DataView`, and `Blob` APIs
   * `File`, `FileList`, and `FileReader` APIs
-  * Window `postMessage` API
+  * `postMessage` API
   * `performance.now()` API
   * HTML `<meter>` element
 
-As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10). We have not yet tried Opera.
+As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10). We have not tried Opera.
 
 ## The Web Server ##
 

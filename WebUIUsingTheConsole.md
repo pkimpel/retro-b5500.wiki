@@ -146,9 +146,9 @@ Starting with release 1.00, the emulator supports an HTML5 feature known as the 
 
 Installation of the emulator files for off-line use is automatic. When operating your local workstation off line, you load the emulator into the browser exactly the same way as when on line, using a URL that addresses the `webUI/B5500Console.html` page at the server on which the emulator is hosted. The browser will recognize that it cannot contact the web server and will load the emulator files from its application cache. The rest of emulator operation is the same as when using it on line.
 
-The first time you load a version of the emulator enabled for off-line use, the browser will automatically download the files and install them in its application cache. Thereafter, each time you load the emulator when the browser is on line to the web server, the browser will automatically check to see if a newer version of the emulator is available on the server. If a newer version is available, the browser will automatically download it in the background to the application cache. The new version will not be used, however, until the next time the emulator is loaded (or reloaded) in the browser.
+The first time you open the emulator home page, the browser will automatically download the files and install them in its application cache. Thereafter, each time you load the emulator when the browser is on line to the web server, the browser will automatically check to see if a newer version of the emulator is available on the server. If a newer version is available, the browser will automatically download it in the background to the application cache. The new version will not be used, however, until the next time the emulator is loaded (or reloaded) in the browser.
 
-When you load the emulator into your browser, the Console will display messages in its upper-left corner, above the **HALT** button, indicating progress of the browser checking for a newer version and downloading any updates. The last in the sequence of progress messages will remain on the Console for several seconds, and then will be erased. You do not need to wait for these progress messages to go away before powering-on the emulator or loading the MCP -- those activities can be initiated while the checking and downloading process is taking place.
+When you load the emulator into your browser, the home page will display messages near the top, above the B5500 site image, indicating progress of the browser checking for a newer version and downloading any updates. The last in the sequence of progress messages will remain on the home page for several seconds, and then will be erased. You do not need to wait for these progress messages to go away before powering-on the emulator or loading the MCP -- those activities can be initiated while the version checking and downloading process is taking place.
 
 You will see some combination of the following messages on the Console while it is checking and updating the application cache:
 
@@ -165,6 +165,7 @@ You will see some combination of the following messages on the Console while it 
 
 Note that in order to properly serve the manifest file that enables Application Cache functionality for the emulator, your web server may need to be configured to apply the MIME type "`text/cache-manifest`" to files with a "`.appcache`" extension on their file name.
 
+Also note that in late 2016 both Mozilla and Google declared the draft web standard for the Application Cache feature to be deprecated. There are as yet no specific plans to deimplement this feature in their browsers, but it is possible that may occur at some point in the future. The emulator will continue to support this feature as long as the browsers do. If your browser deimplements it, the browser should still work, but will require an active network connection to load each time you use it.
 
 
 `____________`
