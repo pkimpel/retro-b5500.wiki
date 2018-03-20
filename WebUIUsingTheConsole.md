@@ -142,30 +142,9 @@ The emulator makes an effort to smooth out variations in delay timing by measuri
 
 # Operating the Emulator Off-line #
 
-Starting with release 1.00, the emulator supports an HTML5 feature known as the "Application Cache." This feature allows the emulator to be installed within the browser on your local workstation as a web application, and for it to function when your local workstation is not connected to a network, or is otherwise unable to contact the web server where the emulator is hosted.
+The "Application Cache" feature, which allowed the emulator to be installed as a web application on your local workstation and be used without access to a a network connection, has been deimplemented as of release 1.05. The draft web standard that defined this feature has been withdrawn. Both Google Chrome and Mozilla Firefox deprecated the feature in 2016, and announced it will be removed from their browsers in a future release.
 
-Installation of the emulator files for off-line use is automatic. When operating your local workstation off line, you load the emulator into the browser exactly the same way as when on line, using a URL that addresses the `webUI/B5500Console.html` page at the server on which the emulator is hosted. The browser will recognize that it cannot contact the web server and will load the emulator files from its application cache. The rest of emulator operation is the same as when using it on line.
-
-The first time you open the emulator home page, the browser will automatically download the files and install them in its application cache. Thereafter, each time you load the emulator when the browser is on line to the web server, the browser will automatically check to see if a newer version of the emulator is available on the server. If a newer version is available, the browser will automatically download it in the background to the application cache. The new version will not be used, however, until the next time the emulator is loaded (or reloaded) in the browser.
-
-When you load the emulator into your browser, the home page will display messages near the top, above the B5500 site image, indicating progress of the browser checking for a newer version and downloading any updates. The last in the sequence of progress messages will remain on the home page for several seconds, and then will be erased. You do not need to wait for these progress messages to go away before powering-on the emulator or loading the MCP -- those activities can be initiated while the version checking and downloading process is taking place.
-
-You will see some combination of the following messages on the Console while it is checking and updating the application cache:
-
-|Message|Description|
-|:--------------------------------|:---------------------------------------------------------------------------------------|
-| Checking for emulator update... | The browser has initiated the process of checking for a newer version of the emulator. |
-| Emulator version is current. | The browser determined that no newer version is available. |
-| Initiating download for emulator update... | The browser has determined that a later version of the emulator is available on the server and has initiated downloading the new files. |
-| x of y resources downloaded thus far... | This message may appear occasionally during download of new files to indicate the progress of the download. |
-| Emulator update completed. Reload this page to activate the new version. | Download of a new version completed successfully, but the browser is still using the former version of the emulator. The new version can be made available by powering-off the emulator and reloading the Console page. |
-| Emulator is now installed for off-line use. | This message will appear the first time the emulator is downloaded and installed into the browser's application cache. |
-| Unable to check for emulator update. | The browser is unable to contact the web server or access the emulator's manifest file. The emulator will run in the off-line mode. |
-| Emulator off-line installation has been disabled. | The manifest file for the application cache has been removed from the server. This causes the emulator to be removed from the local application cache. Off-line operation of the emulator is no longer possible. |
-
-Note that in order to properly serve the manifest file that enables Application Cache functionality for the emulator, your web server may need to be configured to apply the MIME type "`text/cache-manifest`" to files with a "`.appcache`" extension on their file name.
-
-Also note that in late 2016 both Mozilla and Google declared the draft web standard for the Application Cache feature to be deprecated. There are as yet no specific plans to deimplement this feature in their browsers, but it is possible that may occur at some point in the future. The emulator will continue to support this feature as long as the browsers do. If your browser deimplements it, the browser should still work, but will require an active network connection to load each time you use it.
+If you would like to run the emulator off line, you can do so by running a web server on your local workstation. Please see the discussion that topic on the [[Getting Started|WebUIGettingStarted]] wiki page.
 
 
 `____________`

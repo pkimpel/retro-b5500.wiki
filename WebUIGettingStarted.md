@@ -46,7 +46,7 @@ The retro-B5500 emulator pushes the limits in several areas of current web-brows
   * `performance.now()` API
   * HTML `<meter>` element
 
-As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10). We have not tried Opera.
+As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 and later for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and Edge (in Windows 10). We have not tried Opera.
 
 ## The Web Server ##
 
@@ -61,8 +61,6 @@ As an alternative to setting up and operating your own web server, you are welco
 > http://www.phkimpel.us/B5500/
 
 If you choose to use this web site, or any other site that is already set up to serve the emulator files, rather than your own web server, you can skip the next section on downloading the emulator files.
-
-Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser supports the HTML5 "application cache" standard and is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [[Using the Console|WebUIUsingTheConsole]] for details on how this works.
 
 ## The Emulator Files ##
 
@@ -109,7 +107,6 @@ When first starting out, the easiest thing to do is use our hosting service at h
 If you wish to use your own web server, however, the general steps to set up the emulator files are:
 
   1. Create a new virtual directory for the web server, e.g., `/B5500/`, to hold the emulator files.
-  1. To support the off-line "application cache" capability, you may need to create a mapping in the server between the "`.appcache`" file extension and the "`text/cache-manifest`" MIME type.
   1. Download one of the emulator releases (the one with the highest release-number suffix is usually best) from [our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing).
   1. Unzip the release into the directory on your server's file system where the virtual directory is mapped. You will need the files from at least the **`emulator/`** and **`webUI/`** directories. Those directories should be created at the root of the virtual directory.
 

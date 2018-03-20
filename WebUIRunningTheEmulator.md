@@ -3,8 +3,6 @@
 
 This page describes operation of the retro-B5500 emulator in a web browser. In order to use the emulator, it must first have been set up as described in [[WebUI Getting Started|WebUIGettingStarted]].
 
-Note that some web browsers, particularly Firefox, may slow the execution of their web pages when those pages are running in a non-active tab of a window. The emulator runs continuously, and has a performance throttling mechanism that attempts to run the emulated processors at real B5500 speed. To keep this mechanism synchronized with real time, do not open the B5500 Console in a window where one of the other tabs is active. It is best to open the Console in its own window, or at least keep it as the active tab in its window. If you need to use the browser to access other sites at the same time the emulator is running, it is best to open separate browser windows to do so.
-
 Beginning with release 1.00, the emulator can now run off-line, without access to the web server from which it is hosted. Off-line operation is automatic when the browser is operating without a network connection or cannot contact the web server. See the discussion on off-line operation in [[Using the Console|WebUIUsingTheConsole]] for details on how this works.
 
 
@@ -18,6 +16,10 @@ The home page will look similar to this:
 
 > ![B5500 emulator site home page](images/B5500-Home-Page.png)
 
+Note that some web browsers may slow the execution of their web pages when those pages are running in a minimized window or a non-active tab of a window. The emulator runs continuously when not halted, and has a performance throttling mechanism that attempts to operate the emulated processors at real B5500 speed.
+
+To keep this throttling mechanism synchronized with real time, do not allow the home page to be in a minimized window or one where where one of the other tabs is active. It is best to open the home page in its own window, or at least keep it as the active tab in its window. If you need to use the browser to access other sites at the same time the emulator is running, it is best to open separate browser windows to do so.
+
 The home page has two buttons, each of which will start the emulator and open a window for the Operator Console:
 
   * **Start & Power On** will display the Console window and automatically power up the emulator, as if you had clicked the Console's green **POWER ON** button.
@@ -30,6 +32,8 @@ The Console is a small control panel with several buttons and lights. The **HALT
 To initialize the emulator, click the **POWER ON** button. The Console will display a brief lamp test. The **HALT** light will then illuminate, and several windows will open for the peripheral devices configured for the system -- SPO, card reader, line printer, etc.
 
 You may move and resize these windows in any way you wish, including the Console window. You may also minimize any of the windows, but **_do not close them_**. Closing one of the peripheral device windows will render that device inoperable until the emulator is reinitialized with the **POWER ON** button. Closing the Console window will power down the emulator.
+
+The emulator _may_ display an alert if you attempt to close one if its windows, but this is browser-dependent. Most modern browsers will display a close alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
 The SPO (Supervisory Printer) window is the one you will typically use the most. The Console window is also useful, as its lights give you information about how the system is running.
 
