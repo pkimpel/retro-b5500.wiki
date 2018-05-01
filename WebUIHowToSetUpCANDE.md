@@ -71,8 +71,8 @@ This first step takes place outside of the emulator. Using your text editor of c
 ```
     ?EXECUTE SYSDISK/MAKER
     ?DATA CARD
-    LINE,0,0,112,0,0,7,0,
-    LINE,1,0,112,0,0,0,1,
+    LINE,0,0,56,0,0,7,0,
+    LINE,1,0,56,0,0,0,1,
     STA,0,0,0,0,"0","0",0,0,
     ?END
 ```
