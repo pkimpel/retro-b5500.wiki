@@ -71,13 +71,13 @@ This first step takes place outside of the emulator. Using your text editor of c
 ```
     ?EXECUTE SYSDISK/MAKER
     ?DATA CARD
-    LINE,0,0,112,0,0,7,0,
-    LINE,1,0,112,0,0,0,1,
+    LINE,0,0,56,0,0,7,0,
+    LINE,1,0,56,0,0,0,1,
     STA,0,0,0,0,"0","0",0,0,
     ?END
 ```
 
-The web-based emulator supports the B249/B487 interface, with a single terminal on DTTU #1, buffer #0. That adapter slot is configured to have a 112-character buffer.
+The web-based emulator supports the B249/B487 interface, with a single terminal on DTTU #1, buffer #0. That adapter slot is configured to have a 56-character buffer.
 
   * The first `LINE` card defines a pseudo-line that CANDE uses for its "schedule" sessions.
   * The second `LINE` card defines the datacom circuit for the emulated terminal.
