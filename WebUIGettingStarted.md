@@ -52,7 +52,9 @@ As of this writing, the emulator has been tested and works in Mozilla Firefox (v
 
 The emulator may not need to be hosted on a web server, but it is usually best to do so. Depending on the web browser you use, you _may_ be able to run the emulator simply by opening the webUI/B5500Console.html page in your browser from your local file system. If you use a web server, it can run on your local system and serve files from there, or you can access the emulator remotely over the Internet.
 See [Establish the Web Server](#establish-the-web-server)
-below for more details. Note that the web server is used only to load the emulator into your browser -- the server is not accessed by your browser after that.
+below for more details.
+
+Note that the web server is used only to load the emulator into your browser -- the server is not accessed by your browser after that.
 
 If you need a small, simple web server to host the emulator locally, we have had good success with **`mongoose`** (https://github.com/cesanta/mongoose). It can run on the same workstation as your browser to serve the emulator files using the loop-back port (localhost or 127.0.0.1). Versions are available that run under Windows, Linux, UNIX, and Mac OS. It is extremely easy to set up. Under Windows, it can run either on demand as a user program or as a Windows Service.
 
@@ -77,13 +79,15 @@ A third directory, **`tools/`** contains standalone utilities that can be used t
   * **[END.CONTROL.card](http://www.phkimpel.us/B5500/tools/END.CONTROL.card)**: This is a single card image used to terminate use of Load Control on a card reader.
 
 Recent releases of the emulator files can be obtained from
-[our download site](https://drive.google.com/folderview?id=0BxqKm7v4xBswM29qUkxPTkVfYzg&usp=sharing). Each release is packaged as a separate `.zip` file. You can also download releases from [our GitHub project repository](https://github.com/pkimpel/retro-b5500).
+[our GitHub project repository](https://github.com/pkimpel/retro-b5500). Click the green **Clone or Download** button on the right-hand side of that page to clone the Git repository or download a .zip archive containing the emulator files:
+
+![GitHub Download](images/GitHub-Clone-Download.png)
 
 If you use a web server that already has the emulator files set up, you do not need to download a separate copy of an emulator release. Unless you are running your web server on the same workstation as your web browser, or you are running directly from your local file system, you do not need to store the emulator scripts on your workstation.  You will need to download at least the Cold Start deck, though, which can be done using the link in the bullet list above.
 
 ## The Burroughs B5500 Software ##
 
-The emulator files implement only the hardware portion of a B5500 system. To make the emulator useful, you also need the system software developed by Burroughs.
+The emulator files implement only the hardware portion of a B5500 system. To make the emulator useful, you also need the system software developed by Burroughs Corporation.
 
 Burroughs became part of Unisys Corporation in 1986. Unisys still owns and maintains copyrights for the B5500 system software. We have acquired an educational/hobbyist license from Unisys to use the Mark XIII release of that software and make it available to others. It is _not_ open source software, however, and not officially part of this project, so we cannot include it on the open-source project site with the rest of the emulator files.
 
@@ -239,8 +243,8 @@ The following steps accomplish the Cold Start:
   1. Load the `SYSTEM` tape into the tape drive and make it ready. See [[Using the Magnetic Tape Drive|WebUIUsingTheMagTapeDrive]] for instructions on how to load a tape image file into a tape drive and make the drive ready. If your configuration has more than one tape drive, the image may be loaded into any of them.
   1. On the Operator Console window, click the yellow **CARD LOAD SELECT** button so that it is illuminated.
   1. On the Operator Console window, click the black **LOAD** button. You should see the reader begin reading cards. If nothing happens, make sure you have the correct deck loaded into the reader and that the reader is in a ready status. If necessary, fix any problems, click **HALT** on the Console, and click **LOAD** again.
-  1. The reader will stop about half-way through the deck, after reading the COLD loader program and its parameter cards. It will create the new file system on the disk, store the options specified on the parameter cards, print the message "`DIRECTRY BUILT`" on the SPO, and halt. This completes the first phase of the Cold Start, which should take less than 30 seconds.
-  1. To continue, click **HALT** and then **LOAD** on the Operator Console. Make sure that the **CARD LOAD SELECT** button is still illuminated. This reads the Tape-to-Disk loader program into memory and begins executing it. You should see the tape reel icon on the tape drive window spin as it searches the tape and loads the MCP object code to disk. When the load completes successfully, the tape will rewind and the program will print "`MCP FILE LOADED`" on the SPO.
+  1. The reader will pause about half-way through the deck, after reading the COLD loader program and its parameter cards. It will create the new file system on the disk, store the options specified on the parameter cards, print the message "`DIRECTRY BUILT`" on the SPO, and halt. This completes the first phase of the Cold Start, which should take less than 30 seconds.
+  1. The reader should then resume, reading the Tape-to-Disk loader program into memory, afte which the program will begin executing. You should see the tape reel icon on the tape drive window spin as it searches the tape and loads the MCP object code to disk. When the load completes successfully, the tape will rewind and the program will print "`MCP FILE LOADED`" on the SPO.
   1. The Tape-to-Disk loader will then halt/load (boot) the system using the MCP file just loaded.
 
 ### The First Halt/Load ###
