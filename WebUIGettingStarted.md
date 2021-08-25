@@ -49,6 +49,8 @@ The retro-B5500 emulator pushes the limits in several areas of current web-brows
 
 As of this writing, the emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above)<sup>1</sup> for Windows, Linux, and Apple OS X. It also works on the newer Webkit-based versions of Microsoft Edge under Windows. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 and later for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) and the pre-Webkit versions of Microsoft Edge. We have not tried Opera.
 
+> **WARNING** Starting with Apple Safari 13.1 in March 2020, that browser may now delete all local storage (including the IndexedDB data bases used by the retro-B5500 emulator to implement B5500 disk drives) if the hosting web site is not accessed at least every seven days. **If you use Apple Safari, be prepared for your emulated disk storage and system configuration to disappear on you unexpectedly.**
+
 ## The Web Server ##
 
 The emulator must be hosted on a web server. In the past, it was possible to run the emulator from your local file system, but this capability is no longer supported by modern browsers. The web server can run on your local system and serve files from there, or you can access the emulator remotely over a network or the Internet.
@@ -318,8 +320,6 @@ The system and MCP are now ready for use. For additional information on using th
 > Note that some browsers have a limit on the amount of physical disk space an IndexedDB database may use without approval from the user. This limit varies, but is often in the range of 10-50MB. It is not unusual to hit this limit during the initial load of the system files.
 
 > If during this load you notice that the emulator appears to hang, check the home page window for an alert requesting permission to use more disk space. Since other windows, such as the operator console and SPO, are often on top of the home page window, this alert may not be visible until the home page is brought to the top and given the focus. Once you give the browser approval to use more space, the emulator should resume normal operation. In our experience, this approval only needs to be given once per disk subsystem.
-
-> **WARNING** Starting with Apple Safari 13.1 in March 2020, that browser may now delete all local storage (including the IndexedDB data bases used by the retro-B5500 emulator to implement B5500 disk drives) if the hosting web site is not accessed at least every seven days. **If you use Apple Safari, be prepared for your emulated disk storage and system configuration to disappear on you unexpectedly.**
 
 ### Loading Additional System Files ###
 
